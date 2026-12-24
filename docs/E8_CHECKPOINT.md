@@ -1,0 +1,14 @@
+# Phase E8 Verification Checkpoint
+
+- **Baseline (Phase E7):** `62/62` tests passing, `index-*.css` `162.45 kB` (`23.26 kB` gz), `index-*.js` `112.63 kB` (`27.62 kB` gz), `three-vendor-*.js` `917.69 kB` (`242.37 kB` gz, lazy-only), `FILE_LEAKS=0`, `PROTOTYPE_CONTENT_LEAKS=0`, `APP_RAW_HTML_LEAKS=0`, `THREE_IN_INDEX=False`.
+- **Stage A (Completed):** Baseline inspection & confirmed defect inventory:
+  1. `MEDIUM` — `trophyShaders.ts` L114 & L126 descending GLSL `smoothstep` calls.
+  2. `MEDIUM` — `/about` `InnerHero` lacks `compactVerticalRail` at `1280×720` (`max-height: 780px`), leaving rail tick close to heading.
+  3. `MEDIUM` — `/join` left column `lg:pr-gutter-xl` causes `"Your community."` 2-line wrap at `1440×900`; coordinate bar wraps awkwardly at `1280×720`.
+  4. `HIGH` — `FilterBar.tsx` dynamically mounts/unmounts active `w-1.5 h-1.5` dot causing horizontal neighbor button jitter on selection switch.
+  5. `HIGH` — `surfaces.css` sets `opacity: 0` on pending `.e3-tp-*`, `.e3-ach-*`, and `.e3-team-*` card text + `0.28–0.35` on card shells, plus `140ms` scroll settle fallback, creating briefly empty cards on fast scroll.
+  6. `LOW-MEDIUM` — `AtmosphericBackdrop.tsx` observes only the full-page wrapper; per-signal `IntersectionObserver` allows offscreen grid signals on tall pages to pause independently.
+- **Stage B (Completed):** Applied all 6 targeted fixes (`trophyShaders.ts` ascending `smoothstep`, `InnerHero.tsx` `compactVerticalRail`, `JoinSections.tsx` headline/coordinate layout, `FilterBar.tsx` always-mounted indicator slot, `surfaces.css` + `useScrollReveal.ts` rapid-scroll legibility & `60ms` settle, `AtmosphericBackdrop.tsx` per-signal `IntersectionObserver`), added `tests/phase-e8.test.ts`, and synced `ANIMATIONS.md`.
+- **Stage C (Completed):** `64/64` tests passing, `BUILD_EXIT=0` (`0` errors, `0` warnings, `2.33s`), `FILE_LEAKS=0`, `PROTOTYPE_CONTENT_LEAKS=0`, `APP_RAW_HTML_LEAKS=0`, `THREE_IN_INDEX=False`. Zero `setInterval`, zero per-frame Three.js allocations, full disposal + `webglcontextlost` verified across Shield, Trophy, and Gateway.
+- **Stage D (Completed):** `88/88` responsive overflow checks passed, `FilterBar` `0.00px` delta, Trophy ascending `smoothstep` parity verified, `/about` `1280×720` rail clear, `/join` single-line `"Your community."` (`92px`) and stacked coords verified, WebGL 2-cycle hygiene (`canvas === 1`), E6 per-signal suspension verified, functional regressions passed. Follow-up `e8-content-settle` / `e8-shell-settle` fixed blank mid-reveal cards (`step_108_shot_1`).
+- **Stage E–F (Completed):** Initial preloaded JS payload `125.19 kB` gz (`three-vendor` excluded), `64/64` tests passing, `BUILD_EXIT=0` (`0` errors, `0` warnings, `2.26s`), `FILE_LEAKS=0`, `PROTOTYPE_CONTENT_LEAKS=0`, `APP_RAW_HTML_LEAKS=0`, `THREE_IN_INDEX=False`. Finalized `docs/E8_QA_REPORT.md` and `ANIMATIONS.md`.

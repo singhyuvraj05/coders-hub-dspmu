@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs & caches
+dist/
+dist-ssr/
+*.local
+*.tmp
+*.temp
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Local hosting & deployment metadata
+.vercel/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Testing, coverage & browser diagnostics
+coverage/
+playwright-report/
+test-results/
+.playwright/
+browser_sandbox/
+*.har

@@ -1,0 +1,319 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #050807;
+  color: #f4f7f5;
+  font-family: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+.proto-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.proto-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(13, 21, 18, 0.96);
+  border-bottom: 1px solid #22332c;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.proto-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.proto-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #00e599;
+  margin-right: 6px;
+}
+
+.proto-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  border-radius: 2px;
+  border: 1px solid #324b40;
+  background: #050807;
+  color: #94a39c;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+}
+
+.proto-btn:hover {
+  border-color: #00e599;
+  color: #f4f7f5;
+}
+
+.proto-btn:focus-visible {
+  outline: 2px solid #00e599;
+  outline-offset: 2px;
+}
+
+.proto-btn--active {
+  background: #00e599;
+  border-color: #00e599;
+  color: #050807;
+  font-weight: 600;
+}
+
+.proto-btn--cyan.proto-btn--active {
+  background: #22d3ee;
+  border-color: #22d3ee;
+  color: #050807;
+}
+
+.proto-telemetry {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #94a39c;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reproduces the actual Join Us Hero composition */
+.hero-frame {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  border-bottom: 1px solid #22332c;
+  overflow: hidden;
+  background: #050807;
+}
+
+.hero-grid-floor {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 153, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 153, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: bottom;
+  opacity: 0.7;
+}
+
+.hero-rails {
+  pointer-events: none;
+  position: absolute;
+  inset: 28px 64px;
+  border-left: 1px solid rgba(34, 51, 44, 0.6);
+  border-right: 1px solid rgba(34, 51, 44, 0.6);
+}
+
+.hero-rail-tl { position: absolute; top: 0; left: 0; width: 40px; height: 1px; background: #00e599; }
+.hero-rail-tr { position: absolute; top: 0; right: 0; width: 40px; height: 1px; background: #22d3ee; }
+.hero-rail-bl { position: absolute; bottom: 0; left: 0; width: 40px; height: 1px; background: #324b40; }
+.hero-rail-br { position: absolute; bottom: 0; right: 0; width: 40px; height: 1px; background: #00e599; }
+
+.hero-inner {
+  position: relative;
+  z-index: 10;
+  padding: 56px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: center;
+  min-height: 600px;
+}
+
+.hero-inner > * {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .hero-rails {
+    inset: 20px 20px;
+  }
+  .hero-inner {
+    padding: 40px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #00e599;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  background: #00e599;
+}
+
+.hero-h1 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, 5.5vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: #f4f7f5;
+}
+
+.hero-h1 span {
+  display: block;
+}
+
+.hero-h1 .accent {
+  color: #00e599;
+}
+
+.hero-desc {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #94a39c;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 2px;
+  border: 0;
+  background: #00e599;
+  color: #050807;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.cta-primary:hover,
+.cta-primary:focus-visible {
+  background: #b5ff4d;
+  outline: 2px solid #00e599;
+  outline-offset: 2px;
+}
+
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 2px;
+  border: 1px solid #324b40;
+  background: #0d1512;
+  color: #f4f7f5;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hero-meta {
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid rgba(34, 51, 44, 0.8);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #94a39c;
+}
+
+.hero-meta .cyan {
+  color: #22d3ee;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: min(560px, 100%);
+  min-width: 0;
+  margin: 0 auto;
+  aspect-ratio: 1024 / 765;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hero-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.hud-corners {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+}
+
+.proto-notes {
+  padding: 16px 24px;
+  background: #0d1512;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #94a39c;
+}

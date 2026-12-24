@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette — Stitch Design System */
+  --color-primary: #00E599;
+  --color-on-primary: #050807;
+  --color-lime-highlight: #B5FF4D;
+  --color-cyan-rim: #22D3EE;
+  --color-surface: #050807;
+  --color-surface-container-low: #0D1512;
+  --color-surface-container: #131F1A;
+  --color-surface-container-high: #1B2B24;
+  --color-on-surface: #F4F7F5;
+  --color-on-surface-variant: #94A39C;
+  --color-outline: #22332C;
+  --color-outline-strong: #324B40;
+
+  /* Border Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Architectural Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 64px;
+  --spacing-page-margin-mobile: 20px;
+
+  /* Typography Families (with metric-adjusted fallbacks to prevent swap reflow) */
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
+  --font-headline: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
+  --font-title: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
+  --font-body: "Inter", "Inter Fallback", sans-serif;
+  --font-label: "Inter", "Inter Fallback", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+
+  /* Type Scale Tokens */
+  --text-display-xl: 96px;
+  --text-display-xl--line-height: 92px;
+  --text-display-xl--letter-spacing: -3.5px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -1px;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-display-lg: 76px;
+  --text-display-lg--line-height: 74px;
+  --text-display-lg--letter-spacing: -2.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -1px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 44px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg--letter-spacing: -1.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.75px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-title-md: 20px;
+  --text-title-md--line-height: 26px;
+  --text-title-md--letter-spacing: -0.3px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 1.4px;
+  --text-mono-sm--font-weight: 500;
+
+  --text-mono-xs: 11px;
+  --text-mono-xs--line-height: 14px;
+  --text-mono-xs--letter-spacing: 1.2px;
+  --text-mono-xs--font-weight: 500;
+
+  /* Motion Tokens (mirrored in src/motion/tokens.ts) */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-ui-feedback: 180ms;
+  --transition-duration-surface-enter: 400ms;
+  --transition-duration-architectural-mobile: 920ms;
+  --transition-duration-architectural-desktop: 1550ms;
+  --transition-duration-orbital-drift: 12000ms;
+
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-signal-travel: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-orbital-drift: linear;
+}

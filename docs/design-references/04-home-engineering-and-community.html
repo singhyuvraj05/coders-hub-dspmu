@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Homepage — Engineering &amp; Community | Coder&#39;s Hub DSPMU</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a67a9103a73941b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00E599',
+        'on-primary': '#050807',
+        'lime-highlight': '#B5FF4D',
+        'cyan-rim': '#22D3EE',
+        'surface': '#050807',
+        'surface-container-low': '#0D1512',
+        'surface-container': '#131F1A',
+        'surface-container-high': '#1B2B24',
+        'on-surface': '#F4F7F5',
+        'on-surface-variant': '#94A39C',
+        'outline': '#22332C',
+        'outline-strong': '#324B40',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-3.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['76px', { lineHeight: '74px', letterSpacing: '-2.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '400ms',
+        'orbital-drift': '12000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'orbital-drift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'orbital-drift': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle architectural micro-grid for spatial continuity */
+    .technical-blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 153, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 153, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Restrained atmospheric lighting around terminal and showcases */
+    .ambient-emerald-wash {
+      background:
+        radial-gradient(circle at 18% 16%, rgba(0, 229, 153, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 50% 48%, rgba(0, 229, 153, 0.09) 0%, rgba(34, 211, 238, 0.03) 34%, transparent 60%),
+        radial-gradient(circle at 82% 84%, rgba(34, 211, 238, 0.05) 0%, transparent 42%);
+    }
+
+    /* Blinking terminal cursor */
+    @keyframes terminal-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: terminal-blink 1.1s step-end infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- 1440px Desktop Continuation Artboard -->
+  <div class="relative min-h-screen w-full bg-surface overflow-hidden">
+
+    <!-- Continuous Atmospheric & Technical Grid Backdrop -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 technical-blueprint-grid"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 ambient-emerald-wash"></div>
+
+    <main class="relative z-10 w-full px-page-margin py-section flex flex-col gap-24">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: FEATURED STUDENT PROJECTS                      -->
+      <!-- ========================================================= -->
+      <section aria-labelledby="projects-heading" class="relative flex flex-col gap-gutter-xl">
+
+        <!-- Interrupted Top Architectural Hairline -->
+        <div aria-hidden="true" class="relative w-full h-px mb-gutter-sm flex items-center">
+          <div class="w-1/4 h-px bg-outline-strong"></div>
+          <div class="w-2 h-px bg-primary"></div>
+          <div class="w-8 h-px bg-transparent"></div>
+          <div class="flex-1 h-px bg-outline"></div>
+          <div class="w-2 h-px bg-cyan-rim"></div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="flex items-end justify-between border-b border-outline pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-2 h-2 bg-primary"></span>
+              <p class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">
+                04 // STUDENT PROJECTS
+              </p>
+            </div>
+            <h2 id="projects-heading" class="font-display text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              Engineered on campus.
+            </h2>
+          </div>
+
+          <a href="#projects" class="shrink-0 inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-surface-container-low border border-outline-strong text-on-surface font-label text-label-lg rounded-sm transition-colors duration-state-change hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Explore All Projects</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+
+        <!-- Flagship Project Case Study (Asymmetric 7 / 5 Split) -->
+        <article class="grid grid-cols-12 bg-surface-container-low border border-outline-strong rounded-sm overflow-hidden">
+
+          <!-- Left 7 Cols: Application Screenshot Placeholder -->
+          <div class="col-span-7 relative bg-surface-container border-r border-outline aspect-video flex flex-col items-center justify-center gap-gutter-sm p-gutter-xl">
+            <div aria-hidden="true" class="absolute top-4 left-4 w-3 h-3 border-t border-l border-primary"></div>
+            <div aria-hidden="true" class="absolute top-4 right-4 w-3 h-3 border-t border-r border-primary"></div>
+            <div aria-hidden="true" class="absolute bottom-4 left-4 w-3 h-3 border-b border-l border-primary"></div>
+            <div aria-hidden="true" class="absolute bottom-4 right-4 w-3 h-3 border-b border-r border-primary"></div>
+
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">web_asset</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">
+              FLAGSHIP APPLICATION SCREENSHOT PLACEHOLDER
+            </span>
+            <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">
+              16:9 Interface / System Preview
+            </span>
+          </div>
+
+          <!-- Right 5 Cols: Case Study Details -->
+          <div class="col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-xs text-primary uppercase" data-design-text-token="mono-xs">FLAGSHIP CASE STUDY</span>
+                <span class="font-mono text-mono-xs text-on-surface-variant uppercase" data-design-text-token="mono-xs">[YEAR / COHORT]</span>
+              </div>
+
+              <h3 class="font-display text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Flagship Project Title Placeholder
+              </h3>
+
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                [Technical overview placeholder describing the problem statement, system architecture, and campus impact engineered by club contributors.]
+              </p>
+
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                <span class="px-2.5 py-1 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface rounded-sm" data-design-text-token="mono-xs">[Stack Tag 1]</span>
+                <span class="px-2.5 py-1 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface rounded-sm" data-design-text-token="mono-xs">[Stack Tag 2]</span>
+                <span class="px-2.5 py-1 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface rounded-sm" data-design-text-token="mono-xs">[Stack Tag 3]</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-xs text-on-surface-variant uppercase" data-design-text-token="mono-xs">CONTRIBUTORS</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Contributor Names Placeholder]</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <a href="#repo-flagship" class="inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-surface-container border border-outline-strong text-on-surface font-label text-label-md rounded-sm transition-colors duration-state-change hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">code</span>
+                  <span data-design-text-token="label-md">GitHub Repository</span>
+                </a>
+                <a href="#demo-flagship" class="inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-primary text-on-primary font-label text-label-md rounded-sm transition-colors duration-state-change hover:bg-lime-highlight focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md">Live Demo</span>
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- Supporting Project Previews (Asymmetric 7 / 5 Split) -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Supporting Project 1 (7 Cols) -->
+          <article class="col-span-7 bg-surface-container-low border border-outline rounded-sm overflow-hidden flex flex-col justify-between">
+            <div class="grid grid-cols-12 flex-1">
+              <div class="col-span-5 bg-surface-container border-r border-outline flex flex-col items-center justify-center gap-gutter-xs p-gutter-md min-h-56">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">screenshot_monitor</span>
+                <span class="font-mono text-mono-xs text-on-surface-variant text-center uppercase" data-design-text-token="mono-xs">SCREENSHOT PLACEHOLDER</span>
+              </div>
+              <div class="col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-mono text-mono-xs text-cyan-rim uppercase" data-design-text-token="mono-xs">[TRACK // SYSTEMS]</span>
+                  <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">Supporting Project Title — Alpha</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    [Concise placeholder description for a student-built developer tool or campus utility.]
+                  </p>
+                  <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                    <span class="px-2 py-0.5 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface-variant rounded-sm" data-design-text-token="mono-xs">[Tech 1]</span>
+                    <span class="px-2 py-0.5 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface-variant rounded-sm" data-design-text-token="mono-xs">[Tech 2]</span>
+                  </div>
+                </div>
+                <div class="pt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">[Contributors]</span>
+                  <div class="flex items-center gap-gutter-md">
+                    <a href="#repo-alpha" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-design-text-token="label-md">GitHub</a>
+                    <a href="#demo-alpha" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-lime-highlight transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                      <span data-design-text-token="label-md">Live Demo</span>
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_outward</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Supporting Project 2 (5 Cols) -->
+          <article class="col-span-5 bg-surface-container-low border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-xs text-lime-highlight uppercase" data-design-text-token="mono-xs">[TRACK // WEB &amp; AI]</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">deployed_code</span>
+              </div>
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">Supporting Project Title — Beta</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                [Concise placeholder description for an open-source library or collaborative sprint build.]
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                <span class="px-2 py-0.5 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface-variant rounded-sm" data-design-text-token="mono-xs">[Tech 1]</span>
+                <span class="px-2 py-0.5 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface-variant rounded-sm" data-design-text-token="mono-xs">[Tech 2]</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">[Contributors]</span>
+              <div class="flex items-center gap-gutter-md">
+                <a href="#repo-beta" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-design-text-token="label-md">GitHub</a>
+                <a href="#demo-beta" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-lime-highlight transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                  <span data-design-text-token="label-md">Live Demo</span>
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: INTERACTIVE DEVELOPER TERMINAL                 -->
+      <!-- ========================================================= -->
+      <section aria-labelledby="terminal-heading" class="relative flex flex-col gap-gutter-xl">
+
+        <!-- Section Header -->
+        <div class="flex items-end justify-between border-b border-outline pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-2 h-2 bg-primary"></span>
+              <p class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">
+                05 // INTERACTIVE CLI
+              </p>
+            </div>
+            <h2 id="terminal-heading" class="font-display text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              Explore beyond the interface.
+            </h2>
+          </div>
+          <p class="shrink-0 font-mono text-mono-xs text-on-surface-variant uppercase" data-design-text-token="mono-xs">
+            TYPE OR SELECT A COMMAND BELOW
+          </p>
+        </div>
+
+        <!-- Signature Simulated Developer Terminal -->
+        <div class="relative bg-surface border border-outline-strong rounded-sm overflow-hidden">
+          <!-- Architectural Corner Ticks -->
+          <div aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-primary z-20"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-cyan-rim z-20"></div>
+
+          <!-- Minimal Window Chrome -->
+          <div class="px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-2.5 h-2.5 bg-primary rounded-none"></span>
+              <span aria-hidden="true" class="w-2.5 h-2.5 bg-outline-strong rounded-none"></span>
+              <span aria-hidden="true" class="w-2.5 h-2.5 bg-outline rounded-none"></span>
+            </div>
+
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+              codershub@dspmu
+            </span>
+
+            <span class="font-mono text-mono-xs text-primary uppercase" data-design-text-token="mono-xs">
+              TTY // CONNECTED
+            </span>
+          </div>
+
+          <!-- Terminal Output Viewport -->
+          <div id="terminal-output" class="p-gutter-xl font-mono text-mono-sm flex flex-col gap-gutter-md min-h-72 bg-surface">
+
+            <!-- Initial Command Invocation -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="text-primary" data-design-text-token="mono-sm">codershub@dspmu:~$</span>
+                <span class="text-on-surface" data-design-text-token="mono-sm">help</span>
+              </div>
+
+              <div class="pl-4 border-l border-outline-strong flex flex-col gap-gutter-xs text-on-surface-variant">
+                <p class="text-on-surface" data-design-text-token="mono-sm">Coder&#39;s Hub DSPMU Interactive Shell — Available Commands:</p>
+                <div class="grid grid-cols-2 gap-x-gutter-xl gap-y-gutter-xs pt-gutter-xs">
+                  <p data-design-text-token="mono-sm"><span class="text-primary">help</span>         — list available shell commands</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">whoami</span>       — display collective identity</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">about</span>        — club mission &amp; university context</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">events</span>       — upcoming hackathons &amp; CodeJams</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">projects</span>     — campus engineering repositories</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">team</span>         — core maintainers &amp; leads</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">achievements</span> — recorded milestones &amp; wins</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">gallery</span>      — campus moments &amp; archives</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">join</span>         — membership application status</p>
+                  <p data-design-text-token="mono-sm"><span class="text-primary">clear</span>        — clear terminal buffer</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Active Command Input Bar -->
+          <form id="terminal-form" class="px-gutter-xl py-gutter-md bg-surface-container-low border-t border-outline flex items-center gap-gutter-sm">
+            <label for="terminal-input" class="font-mono text-mono-sm text-primary shrink-0" data-design-text-token="mono-sm">
+              codershub@dspmu:~$
+            </label>
+            <div class="relative flex-1 flex items-center">
+              <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="enter command (try &#39;whoami&#39; or &#39;projects&#39;)..." class="w-full bg-transparent border-none p-0 font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+              <span aria-hidden="true" class="w-2 h-4 bg-primary cursor-blink ml-1 shrink-0"></span>
+            </div>
+          </form>
+
+          <!-- Clickable Suggested Commands Bar -->
+          <div class="px-gutter-xl py-gutter-md bg-surface-container border-t border-outline flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-mono text-mono-xs text-on-surface-variant uppercase mr-gutter-xs" data-design-text-token="mono-xs">SUGGESTED:</span>
+            <button type="button" data-cmd="help" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">help</button>
+            <button type="button" data-cmd="whoami" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">whoami</button>
+            <button type="button" data-cmd="about" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">about</button>
+            <button type="button" data-cmd="events" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">events</button>
+            <button type="button" data-cmd="projects" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">projects</button>
+            <button type="button" data-cmd="team" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">team</button>
+            <button type="button" data-cmd="achievements" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">achievements</button>
+            <button type="button" data-cmd="gallery" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">gallery</button>
+            <button type="button" data-cmd="join" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-primary text-on-surface hover:text-primary font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">join</button>
+            <button type="button" data-cmd="clear" class="terminal-chip px-2.5 py-1 bg-surface border border-outline hover:border-cyan-rim text-on-surface-variant hover:text-cyan-rim font-mono text-mono-xs rounded-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">clear</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: COMMUNITY & TEAM PREVIEW                       -->
+      <!-- ========================================================= -->
+      <section aria-labelledby="team-heading" class="relative flex flex-col gap-gutter-xl">
+
+        <!-- Section Header -->
+        <div class="flex items-end justify-between border-b border-outline pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-2 h-2 bg-primary"></span>
+              <p class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">
+                06 // THE COLLECTIVE
+              </p>
+            </div>
+            <h2 id="team-heading" class="font-display text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              People behind the code.
+            </h2>
+          </div>
+
+          <a href="#team" class="shrink-0 inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-surface-container-low border border-outline-strong text-on-surface font-label text-label-lg rounded-sm transition-colors duration-state-change hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Meet the Team</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+
+        <!-- 4-Column Editorial Roster (Neutral Geometric Portrait Placeholders) -->
+        <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+
+          <!-- Member Slot 1 -->
+          <article class="bg-surface-container-low border border-outline rounded-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] bg-surface-container border-b border-outline flex flex-col items-center justify-center gap-gutter-sm">
+              <div aria-hidden="true" class="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-primary"></div>
+              <span class="material-symbols-outlined text-display-lg text-outline-strong" aria-hidden="true">person</span>
+              <span class="font-mono text-mono-xs text-on-surface-variant uppercase" data-design-text-token="mono-xs">PORTRAIT PLACEHOLDER</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-xs text-primary uppercase" data-design-text-token="mono-xs">[CORE // LEAD]</span>
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">[Member Name]</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Designation Placeholder]</p>
+            </div>
+          </article>
+
+          <!-- Member Slot 2 -->
+          <article class="bg-surface-container-low border border-outline rounded-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] bg-surface-container border-b border-outline flex flex-col items-center justify-center gap-gutter-sm">
+              <div aria-hidden="true" class="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-cyan-rim"></div>
+              <span class="material-symbols-outlined text-display-lg text-outline-strong" aria-hidden="true">person</span>
+              <span class="font-mono text-mono-xs text-on-surface-variant uppercase" data-design-text-token="mono-xs">PORTRAIT PLACEHOLDER</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-xs text-cyan-rim uppercase" data-design-text-token="mono-xs">[SYSTEMS // TECH]</span>
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">[Member Name]</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Designation Placeholder]</p>
+            </div>
+          </article>
+
+          <!-- Member Slot 3 -->
+          <article class="bg-surface-container-low border border-outline rounded-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] bg-surface-container border-b border-outline flex flex-col items-center justify-center gap-gutter-sm">
+              <div aria-hidden="true" class="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-lime-highlight"></div>
+              <span class="material-symbols-outlined text-display-lg text-outline-strong" aria-hidden="true">person</span>
+              <span class="font-mono text-mono-xs text-on-surface-variant uppercase" data-design-text-token="mono-xs">PORTRAIT PLACEHOLDER</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-xs text-lime-highlight uppercase" data-design-text-token="mono-xs">[EVENTS // OPS]</span>
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">[Member Name]</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Designation Placeholder]</p>
+            </div>
+          </article>
+
+          <!-- Member Slot 4 -->
+          <article class="bg-surface-container-low border border-outline rounded-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] bg-surface-container border-b border-outline flex flex-col items-center justify-center gap-gutter-sm">
+              <div aria-hidden="true" class="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-primary"></div>
+              <span class="material-symbols-outlined text-display-lg text-outline-strong" aria-hidden="true">person</span>
+              <span class="font-mono text-mono-xs text-on-surface-variant uppercase" data-design-text-token="mono-xs">PORTRAIT PLACEHOLDER</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-xs text-primary uppercase" data-design-text-token="mono-xs">[DESIGN // WEB]</span>
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">[Member Name]</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Designation Placeholder]</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4: ACHIEVEMENTS                                   -->
+      <!-- ========================================================= -->
+      <section aria-labelledby="achievements-heading" class="relative flex flex-col gap-gutter-xl pb-gutter-lg">
+
+        <!-- Section Header -->
+        <div class="flex items-end justify-between border-b border-outline pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-2 h-2 bg-primary"></span>
+              <p class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">
+                07 // MILESTONES
+              </p>
+            </div>
+            <h2 id="achievements-heading" class="font-display text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              Milestones that matter.
+            </h2>
+          </div>
+
+          <a href="#achievements" class="shrink-0 inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-surface-container-low border border-outline-strong text-on-surface font-label text-label-lg rounded-sm transition-colors duration-state-change hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">View All Achievements</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+
+        <!-- Chronological Achievement Ledger -->
+        <div class="border border-outline bg-surface-container-low rounded-sm divide-y divide-outline">
+
+          <!-- Milestone Row 1: Hackathon Achievement -->
+          <div class="grid grid-cols-12 items-center gap-gutter-lg px-gutter-xl py-gutter-lg">
+            <div class="col-span-2 flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-1.5 h-1.5 bg-primary"></span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">[YYYY]</span>
+            </div>
+            <div class="col-span-2 flex items-center gap-gutter-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">emoji_events</span>
+              <span class="font-mono text-mono-xs uppercase" data-design-text-token="mono-xs">HACKATHON</span>
+            </div>
+            <div class="col-span-5">
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">
+                [Hackathon Achievement Title Placeholder]
+              </h3>
+            </div>
+            <div class="col-span-3 text-right">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                [Position / Team Placeholder]
+              </span>
+            </div>
+          </div>
+
+          <!-- Milestone Row 2: Competition Result -->
+          <div class="grid grid-cols-12 items-center gap-gutter-lg px-gutter-xl py-gutter-lg">
+            <div class="col-span-2 flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-1.5 h-1.5 bg-cyan-rim"></span>
+              <span class="font-mono text-mono-sm text-cyan-rim tabular-nums" data-design-text-token="mono-sm">[YYYY]</span>
+            </div>
+            <div class="col-span-2 flex items-center gap-gutter-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-cyan-rim" aria-hidden="true">military_tech</span>
+              <span class="font-mono text-mono-xs uppercase" data-design-text-token="mono-xs">COMPETITION</span>
+            </div>
+            <div class="col-span-5">
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">
+                [Competitive Programming Result Placeholder]
+              </h3>
+            </div>
+            <div class="col-span-3 text-right">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                [Rank / Contest Placeholder]
+              </span>
+            </div>
+          </div>
+
+          <!-- Milestone Row 3: Club Recognition -->
+          <div class="grid grid-cols-12 items-center gap-gutter-lg px-gutter-xl py-gutter-lg">
+            <div class="col-span-2 flex items-center gap-gutter-sm">
+              <span aria-hidden="true" class="w-1.5 h-1.5 bg-lime-highlight"></span>
+              <span class="font-mono text-mono-sm text-lime-highlight tabular-nums" data-design-text-token="mono-sm">[YYYY]</span>
+            </div>
+            <div class="col-span-2 flex items-center gap-gutter-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-lime-highlight" aria-hidden="true">workspace_premium</span>
+              <span class="font-mono text-mono-xs uppercase" data-design-text-token="mono-xs">RECOGNITION</span>
+            </div>
+            <div class="col-span-5">
+              <h3 class="font-display text-title-md text-on-surface" data-design-text-token="title-md">
+                [Club Recognition &amp; Milestone Placeholder]
+              </h3>
+            </div>
+            <div class="col-span-3 text-right">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                [Institution / Partner Placeholder]
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var outputEl = document.getElementById('terminal-output');
+      var formEl = document.getElementById('terminal-form');
+      var inputEl = document.getElementById('terminal-input');
+      var chips = document.querySelectorAll('.terminal-chip');
+      if (!outputEl || !formEl || !inputEl) return;
+
+      var responses = {
+        help: "Available commands: help, whoami, about, events, projects, team, achievements, gallery, join, clear",
+        whoami: "codershub@dspmu — The Developer Collective at Dr. Shyama Prasad Mukherjee University, Ranchi.",
+        about: "Student-led engineering collective focused on build sprints, competitive programming, workshops, and open source.",
+        events: "[Events Slot] — Hackathons, CodeJam rounds, and technical seminars. Use 'View All Events' to inspect the calendar.",
+        projects: "[Projects Slot] — Campus-engineered software repositories and open-source systems.",
+        team: "[Team Slot] — Core maintainers, technical leads, and student builders.",
+        achievements: "[Achievements Slot] — Hackathon placements, contest rankings, and club recognitions.",
+        gallery: "[Gallery Slot] — Campus build nights, workshops, and hackathon photography.",
+        join: "Applications open for DSPMU builders, designers, and problem solvers. Use 'Join Us' in the header."
+      };
+
+      function runCommand(rawCmd) {
+        var cmd = (rawCmd || '').trim().toLowerCase();
+        if (!cmd) return;
+        if (cmd === 'clear') {
+          outputEl.innerHTML = '';
+          return;
+        }
+        var block = document.createElement('div');
+        block.className = 'flex flex-col gap-gutter-xs';
+
+        var line = document.createElement('div');
+        line.className = 'flex items-center gap-gutter-sm';
+        line.innerHTML = '<span class="text-primary">codershub@dspmu:~$</span> <span class="text-on-surface"></span>';
+        line.querySelector('span:last-child').textContent = cmd;
+        block.appendChild(line);
+
+        var resp = document.createElement('p');
+        resp.className = 'pl-4 border-l border-outline-strong text-on-surface-variant';
+        resp.textContent = responses[cmd] || ("Command not found: '" + cmd + "'. Type 'help' for available commands.");
+        block.appendChild(resp);
+
+        outputEl.appendChild(block);
+      }
+
+      formEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        runCommand(inputEl.value);
+        inputEl.value = '';
+      });
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          runCommand(chip.getAttribute('data-cmd'));
+          inputEl.focus();
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

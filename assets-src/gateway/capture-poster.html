@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev-Only Gateway Poster Capture</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 16px;
+        background: #050807;
+        color: #f4f7f5;
+        font-family: monospace;
+      }
+      #stage {
+        width: 1024px;
+        height: 765px;
+        background: repeating-conic-gradient(#121a17 0% 25%, #090f0d 0% 50%) 50% / 24px 24px;
+        border: 1px solid #324b40;
+      }
+      #dl {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 16px;
+        background: #00e599;
+        color: #050807;
+        text-decoration: none;
+        font-weight: 700;
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./capture-poster.tsx"></script>
+  </body>
+</html>
