@@ -31,8 +31,20 @@ const trackBadge: Record<
     corner: 'lime',
     accentHex: '#B5FF4D',
   },
+  management: {
+    label: 'MANAGEMENT',
+    colorClass: 'text-lime-highlight',
+    corner: 'lime',
+    accentHex: '#B5FF4D',
+  },
   other: {
     label: 'DESIGN // WEB',
+    colorClass: 'text-primary',
+    corner: 'primary',
+    accentHex: '#00E599',
+  },
+  media: {
+    label: 'MEDIA',
     colorClass: 'text-primary',
     corner: 'primary',
     accentHex: '#00E599',
@@ -95,6 +107,7 @@ function TeamPortraitCard({ member, idx }: TeamPortraitCardProps) {
         aspect="4/5"
         placeholderLabel="PORTRAIT PENDING"
         placeholderKind="portrait"
+        initials={!member.portraitSrc && !member.isPlaceholder ? member.name.split(/\s+/).map(word => word[0]).join('').toUpperCase() : undefined}
         cornerAccent={badge.corner}
         choreographed
         className="border-b border-outline"

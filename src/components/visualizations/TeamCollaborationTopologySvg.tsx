@@ -16,7 +16,7 @@ interface CollabNode {
   label: string;
   description: string;
   stroke: string;
-  filterTrack?: TeamTrack;
+  filterTrack?: TeamTrack | 'all';
   x: number;
   y: number;
   w: number;
@@ -54,11 +54,11 @@ const collabNodes: CollabNode[] = [
   },
   {
     id: 'leadership',
-    label: 'STUDENT LEADERSHIP',
+    label: 'CLUB MEMBERS',
     description:
-      'Coordinates strategic initiatives, onboarding cycles, and inter-team delivery across semesters.',
+      'Students collaborate across the tech, media and management teams.',
     stroke: '#00E599',
-    filterTrack: 'core',
+    filterTrack: 'all',
     x: 115,
     y: 92,
     w: 210,
@@ -82,11 +82,11 @@ const collabNodes: CollabNode[] = [
   },
   {
     id: 'events',
-    label: 'EVENT MANAGEMENT',
+    label: 'MANAGEMENT',
     description:
       'Plans and executes campus hackathons, CodeJam rounds, technical seminars, and participant logistics.',
     stroke: '#B5FF4D',
-    filterTrack: 'events',
+    filterTrack: 'management',
     x: 145,
     y: 242,
     w: 210,
@@ -96,11 +96,11 @@ const collabNodes: CollabNode[] = [
   },
   {
     id: 'other',
-    label: 'OTHER CLUB TEAMS',
+    label: 'MEDIA TEAM',
     description:
       'Design systems, documentation, photography coverage, and community outreach supporting every release.',
     stroke: '#22D3EE',
-    filterTrack: 'other',
+    filterTrack: 'media',
     x: 765,
     y: 242,
     w: 210,

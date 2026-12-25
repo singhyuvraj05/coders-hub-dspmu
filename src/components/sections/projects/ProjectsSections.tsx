@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
-import { ArrowUpRight, Code2, FolderGit2 } from 'lucide-react';
-import { EmptyStatePanel } from '@/components/ui/EmptyStatePanel';
+import { ArrowUpRight, Code2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { WebsiteViewCard } from '@/components/ui/WebsiteViewCard';
 import { FilterBar } from '@/components/ui/FilterBar';
 import { InnerHero } from '@/components/ui/InnerHero';
 import { MediaFrame } from '@/components/ui/MediaFrame';
@@ -9,32 +10,21 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { EngineeringEcosystemSvg } from '@/components/visualizations/EngineeringEcosystemSvg';
 import { ExplodedStackSvg } from '@/components/visualizations/ExplodedStackSvg';
 import {
-  explorerProjectSlots,
-  flagshipProjectSlot,
-  projectCategoryOptions,
+  flagshipProject as project,
+  websiteViews,
+  viewOptions,
+  type ViewFilter,
 } from '@/data/projects';
 import { PROJECTS_PAGE_TIMING } from '@/motion/scrollReveal';
 import { useScrollReveal } from '@/motion/useScrollReveal';
-import type { ProjectCategory } from '@/types/content';
-import { cn } from '@/utils/cn';
-import { filterProjects } from '@/utils/filters';
 
-const categoryLabels: Record<ProjectCategory, string> = {
+const categoryLabels: Record<typeof project.category, string> = {
   web: 'WEB DEVELOPMENT',
   ai: 'AI & MACHINE LEARNING',
   mobile: 'MOBILE APPLICATIONS',
   devtools: 'DEVELOPER TOOLS',
   opensource: 'OPEN SOURCE',
   other: 'OTHER',
-};
-
-const categoryAccent: Record<ProjectCategory, string> = {
-  web: 'text-primary',
-  ai: 'text-cyan-rim',
-  mobile: 'text-lime-highlight',
-  devtools: 'text-lime-highlight',
-  opensource: 'text-primary',
-  other: 'text-on-surface-variant',
 };
 
 export function ProjectsHeroSection() {
@@ -44,7 +34,7 @@ export function ProjectsHeroSection() {
       eyebrow="PROJECTS // THE INNOVATION LAB"
       titleTop="Ideas into code."
       titleAccent="Code into impact."
-      description="From ambitious experiments to real-world solutions. Discover what the next generation of developers is building at DSPMU."
+      description="See how the club website connects student profiles, campus events and photo albums."
       align="start"
       choreographed
       heroMotionId="projects-page-hero"
@@ -87,7 +77,7 @@ export function FlagshipProjectShowcaseSection() {
       >
         <SectionHeader
           eyebrow="01 // FEATURED BUILD"
-          title="Built to make a difference."
+          title="A home for the club."
           headingId="flagship-heading"
           choreographed
           signalTrace={headerPhase === 'revealing'}
@@ -96,7 +86,7 @@ export function FlagshipProjectShowcaseSection() {
           }
           rightSlot={
             <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-              FLAGSHIP ENGINEERING CASE STUDY
+              WEBSITE CASE STUDY
             </span>
           }
         />
@@ -104,6 +94,7 @@ export function FlagshipProjectShowcaseSection() {
 
       <article
         ref={cardRef}
+        data-interactive={project.githubUrl || project.liveDemoUrl ? 'true' : 'false'}
         data-reveal={cardPhase}
         data-reveal-group="projects-page-flagship"
         onFocusCapture={onCardFocus}
@@ -117,14 +108,11 @@ export function FlagshipProjectShowcaseSection() {
       >
         <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-outline">
           <MediaFrame
-            src={flagshipProjectSlot.imageSrc}
-            alt={flagshipProjectSlot.title}
+            src={project.imageSrc}
+            alt={project.title}
             aspect="16/10"
-            placeholderLabel="FLAGSHIP APPLICATION / ARCHITECTURE SLOT"
-            placeholderSublabel={
-              flagshipProjectSlot.architectureNote ??
-              '16:10 Interactive System Preview Frame'
-            }
+            fit="contain"
+            placeholderLabel="Website preview"
             placeholderKind="screen"
             cornerAccent="primary"
             allCorners
@@ -137,7 +125,7 @@ export function FlagshipProjectShowcaseSection() {
                 />
               ) : null
             }
-            className="h-full"
+            className="h-full !bg-surface"
           />
         </div>
 
@@ -145,53 +133,53 @@ export function FlagshipProjectShowcaseSection() {
           <div className="flex flex-col gap-gutter-md">
             <div className="e3-proj-meta flex items-center justify-between gap-gutter-sm">
               <span className="font-mono text-mono-xs text-primary uppercase">
-                {categoryLabels[flagshipProjectSlot.category]}
+                {categoryLabels[project.category]}
               </span>
               <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-                {flagshipProjectSlot.cohort ?? 'Cohort pending'}
+                {project.cohort ?? 'Cohort pending'}
               </span>
             </div>
 
             <h3 className="type-headline-fluid text-on-surface overflow-hidden pb-1 -mb-1">
               <span className="e3-proj-title block">
-                {flagshipProjectSlot.title}
+                {project.title}
               </span>
             </h3>
 
             {/* Problem & Solution */}
             <div className="e3-proj-summary flex flex-col gap-gutter-sm border-y border-outline py-gutter-md">
-              {flagshipProjectSlot.problemStatement ? (
+              {project.problemStatement ? (
                 <div>
                   <span className="font-mono text-mono-xs text-cyan-rim uppercase block">
-                    PROBLEM STATEMENT
+                    THE QUESTION
                   </span>
                   <p className="font-body text-body-md text-on-surface-variant text-pretty mt-0.5">
-                    {flagshipProjectSlot.problemStatement}
+                    {project.problemStatement}
                   </p>
                 </div>
               ) : null}
 
-              {flagshipProjectSlot.engineeringSolution ? (
+              {project.engineeringSolution ? (
                 <div>
                   <span className="font-mono text-mono-xs text-primary uppercase block">
-                    ENGINEERING SOLUTION
+                    HOW IT WORKS
                   </span>
                   <p className="font-body text-body-md text-on-surface-variant text-pretty mt-0.5">
-                    {flagshipProjectSlot.engineeringSolution}
+                    {project.engineeringSolution}
                   </p>
                 </div>
               ) : null}
             </div>
 
             {/* Key Capabilities */}
-            {flagshipProjectSlot.keyCapabilities &&
-            flagshipProjectSlot.keyCapabilities.length > 0 ? (
+            {project.keyCapabilities &&
+            project.keyCapabilities.length > 0 ? (
               <div className="e3-proj-summary">
                 <span className="font-mono text-mono-xs text-on-surface-variant uppercase block mb-gutter-xs">
-                  KEY CAPABILITIES
+                  FEATURES
                 </span>
                 <ul className="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant">
-                  {flagshipProjectSlot.keyCapabilities.map((cap) => (
+                  {project.keyCapabilities.map((cap) => (
                     <li key={cap} className="flex items-center gap-gutter-sm">
                       <span
                         aria-hidden="true"
@@ -206,7 +194,7 @@ export function FlagshipProjectShowcaseSection() {
 
             {/* Stack Tags */}
             <div className="flex flex-wrap gap-gutter-xs">
-              {flagshipProjectSlot.techStack.map((tag, idx) => (
+              {project.techStack.map((tag, idx) => (
                 <span
                   key={tag}
                   style={{ '--tag-delay': `${520 + idx * 55}ms` } as CSSProperties}
@@ -225,23 +213,23 @@ export function FlagshipProjectShowcaseSection() {
             />
             <div className="e3-proj-contrib flex items-center justify-between gap-gutter-sm">
               <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-                CONTRIBUTORS
+                DEVELOPER
               </span>
               <span className="font-body text-body-md text-on-surface text-right">
-                {flagshipProjectSlot.contributors.join(', ')}
+                {project.contributors.join(', ')}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              {flagshipProjectSlot.githubUrl ? (
+              {project.githubUrl ? (
                 <a
-                  href={flagshipProjectSlot.githubUrl}
+                  href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="e3-proj-action e3-proj-action-1 inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-surface-container border border-outline-strong text-on-surface font-label text-label-md rounded-sm hover:border-primary hover:text-primary transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <Code2 className="w-4 h-4" aria-hidden="true" />
-                  <span>GitHub Repository</span>
+                  <span>Club GitHub</span>
                 </a>
               ) : (
                 <span className="e3-proj-action e3-proj-action-1 inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-surface-container border border-outline text-on-surface-variant font-mono text-mono-xs uppercase rounded-sm">
@@ -250,19 +238,17 @@ export function FlagshipProjectShowcaseSection() {
                 </span>
               )}
 
-              {flagshipProjectSlot.liveDemoUrl ? (
-                <a
-                  href={flagshipProjectSlot.liveDemoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              {project.liveDemoUrl ? (
+                <Link
+                  to={project.liveDemoUrl}
                   onAnimationEnd={
                     cardPhase === 'revealing' ? () => onCardComplete() : undefined
                   }
                   className="e3-proj-action e3-proj-action-2 inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-primary text-on-primary font-label text-label-md rounded-sm hover:bg-lime-highlight transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Live Demo</span>
+                  <span>Visit homepage</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                </Link>
               ) : (
                 <span
                   onAnimationEnd={
@@ -282,9 +268,7 @@ export function FlagshipProjectShowcaseSection() {
 }
 
 export function ProjectsExplorerSection() {
-  const [activeCategory, setActiveCategory] = useState<'all' | ProjectCategory>(
-    'all'
-  );
+  const [activeCategory, setActiveCategory] = useState<ViewFilter>('all');
   const [hasFiltered, setHasFiltered] = useState(false);
 
   const {
@@ -308,9 +292,11 @@ export function ProjectsExplorerSection() {
     triggerLineRatio: 0.84,
   });
 
-  const filtered = filterProjects(explorerProjectSlots, activeCategory);
+  const filtered = websiteViews.filter(
+    (view) => activeCategory === 'all' || view.id === activeCategory
+  );
 
-  const handleCategoryChange = (id: 'all' | ProjectCategory) => {
+  const handleCategoryChange = (id: ViewFilter) => {
     setHasFiltered(true);
     setActiveCategory(id);
   };
@@ -329,8 +315,8 @@ export function ProjectsExplorerSection() {
         onFocusCapture={onHeaderFocus}
       >
         <SectionHeader
-          eyebrow="02 // BUILD ARCHIVE"
-          title="Explore what we build."
+          eyebrow="02 // FEATURE TOUR"
+          title="Inside the website."
           headingId="explorer-heading"
           choreographed
           onHeadlineAnimationEnd={
@@ -338,200 +324,49 @@ export function ProjectsExplorerSection() {
           }
           rightSlot={
             <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-              FILTER BY DOMAIN
+              EXPLORE BY PAGE
             </span>
           }
         />
       </div>
 
       <FilterBar
-        label="Project Categories"
-        options={projectCategoryOptions}
+        label="Website views"
+        options={viewOptions}
         activeId={activeCategory}
         onSelect={handleCategoryChange}
       />
 
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {hasFiltered
-          ? `Showing ${filtered.length} ${filtered.length === 1 ? 'project' : 'projects'}`
+          ? `Showing ${filtered.length} ${filtered.length === 1 ? 'view' : 'views'}`
           : ''}
       </div>
 
-      {filtered.length === 0 ? (
-        <EmptyStatePanel
-          eyebrow="NO PROJECTS IN THIS DOMAIN"
-          message="No verified student builds are listed under this category yet."
-          icon={<FolderGit2 className="w-5 h-5" aria-hidden="true" />}
-          resetLabel="Show All Projects"
-          onReset={() => handleCategoryChange('all')}
-        />
-      ) : (
-        <div
-          ref={gridRef}
-          data-reveal={effectiveGridPhase}
-          data-reveal-group="projects-page-explorer-grid"
-          onFocusCapture={onGridFocus}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch"
-        >
-          {filtered.map((project, idx) => {
-            const isWide = idx % 3 === 0;
-            const accent = categoryAccent[project.category];
-            const cardStyle = {
-              '--grid-card-delay': `${
-                Math.min(idx, 3) * PROJECTS_PAGE_TIMING.cardStaggerDesktopMs
-              }ms`,
-            } as CSSProperties;
-
-            if (isWide) {
-              return (
-                <article
-                  key={project.id}
-                  style={cardStyle}
-                  onAnimationEnd={
-                    effectiveGridPhase === 'revealing' &&
-                    idx === filtered.length - 1
-                      ? () => onGridComplete()
-                      : undefined
-                  }
-                  data-interactive={
-                    project.githubUrl || project.liveDemoUrl ? 'true' : 'false'
-                  }
-                  className={cn(
-                    'e3-grid-card lg:col-span-7 group bg-surface-container-low border border-outline-strong rounded-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-colors duration-[220ms]',
-                    (project.githubUrl || project.liveDemoUrl) &&
-                      'hover:border-primary'
-                  )}
-                >
-                  <div className="sm:col-span-5 border-b sm:border-b-0 sm:border-r border-outline">
-                    <MediaFrame
-                      src={project.imageSrc}
-                      alt={project.title}
-                      aspect="auto"
-                      placeholderLabel="SCREENSHOT SLOT"
-                      placeholderKind="screen"
-                      cornerAccent="primary"
-                      choreographed
-                      className="min-h-48 sm:h-full"
-                    />
-                  </div>
-                  <div className="sm:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
-                    <div className="flex flex-col gap-gutter-sm">
-                      <span className={cn('font-mono text-mono-xs uppercase', accent)}>
-                        {categoryLabels[project.category]}
-                      </span>
-                      <h3 className="font-display text-title-md text-on-surface">
-                        {project.title}
-                      </h3>
-                      <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                        {project.summary}
-                      </p>
-                      <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
-                        {project.techStack.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2 py-0.5 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface-variant rounded-sm"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-gutter-sm border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
-                      <span className="font-mono text-mono-xs text-on-surface-variant">
-                        {project.contributors[0] ?? 'Contributors pending'}
-                      </span>
-
-                      <div className="flex items-center gap-gutter-md">
-                        {project.githubUrl ? (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-[180ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
-                          >
-                            Repository
-                          </a>
-                        ) : (
-                          <span className="font-mono text-mono-xs text-on-surface-variant">
-                            Repo pending
-                          </span>
-                        )}
-
-                        {project.liveDemoUrl ? (
-                          <a
-                            href={project.liveDemoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/link inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-lime-highlight transition-colors duration-[180ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
-                          >
-                            <span>Live Demo</span>
-                            <ArrowUpRight className="e7-arrow-ur w-3.5 h-3.5" aria-hidden="true" />
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
+      <div
+        ref={gridRef}
+        data-reveal={effectiveGridPhase}
+        data-reveal-group="projects-page-explorer-grid"
+        onFocusCapture={onGridFocus}
+        className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3"
+      >
+        {filtered.map((view, idx) => (
+          <article
+            key={view.id}
+            className="e3-grid-card"
+            style={{
+              '--grid-card-delay': `${idx * PROJECTS_PAGE_TIMING.cardStaggerDesktopMs}ms`,
+            } as CSSProperties}
+            onAnimationEnd={
+              effectiveGridPhase === 'revealing' && idx === filtered.length - 1
+                ? () => onGridComplete()
+                : undefined
             }
-
-            return (
-              <article
-                key={project.id}
-                style={cardStyle}
-                onAnimationEnd={
-                  effectiveGridPhase === 'revealing' &&
-                  idx === filtered.length - 1
-                    ? () => onGridComplete()
-                    : undefined
-                }
-                data-interactive={
-                  project.githubUrl || project.liveDemoUrl ? 'true' : 'false'
-                }
-                className={cn(
-                  'e3-grid-card lg:col-span-5 group bg-surface-container-low border border-outline rounded-sm overflow-hidden flex flex-col justify-between transition-colors duration-[220ms]',
-                  (project.githubUrl || project.liveDemoUrl) &&
-                    'hover:border-cyan-rim'
-                )}
-              >
-                <MediaFrame
-                  src={project.imageSrc}
-                  alt={project.title}
-                  aspect="video"
-                  placeholderLabel="SCREENSHOT SLOT"
-                  placeholderKind="screen"
-                  cornerAccent="cyan"
-                  choreographed
-                  className="border-b border-outline"
-                />
-                <div className="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-                  <div className="flex flex-col gap-gutter-xs">
-                    <span className={cn('font-mono text-mono-xs uppercase', accent)}>
-                      {categoryLabels[project.category]}
-                    </span>
-                    <h3 className="font-display text-title-md text-on-surface">
-                      {project.title}
-                    </h3>
-                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="pt-gutter-sm border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
-                    <span className="font-mono text-mono-xs text-on-surface-variant">
-                      {project.githubUrl ? 'Open Source Repo' : 'Repo pending'}
-                    </span>
-                    <span className="font-mono text-mono-xs text-on-surface-variant">
-                      {project.liveDemoUrl ? 'Live Demo' : 'No Live Demo'}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+          >
+            <WebsiteViewCard view={view} />
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

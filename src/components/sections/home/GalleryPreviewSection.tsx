@@ -76,7 +76,7 @@ function SupportingGalleryCard({
         }
         className="lg:aspect-auto lg:grow lg:min-h-36"
       />
-      <figcaption className="shrink-0 px-gutter-lg py-gutter-sm border-t border-outline flex items-baseline justify-between gap-gutter-md">
+      <figcaption className="shrink-0 px-gutter-lg py-gutter-sm border-t border-outline flex flex-col gap-gutter-xs sm:flex-row sm:items-baseline sm:justify-between sm:gap-gutter-md">
         <span className="e3-gal-caption min-w-0 flex-1 font-body text-body-md text-on-surface-variant text-pretty">
           {item.caption}
         </span>
@@ -198,7 +198,7 @@ export function GalleryPreviewSection() {
               }
               className="lg:grow"
             />
-            <figcaption className="shrink-0 px-gutter-lg py-gutter-md border-t border-outline flex items-baseline justify-between gap-gutter-md">
+            <figcaption className="shrink-0 px-gutter-lg py-gutter-md border-t border-outline flex flex-col gap-gutter-xs sm:flex-row sm:items-baseline sm:justify-between sm:gap-gutter-md">
               <span className="e3-gal-primary-caption min-w-0 flex-1 font-body text-body-md text-on-surface text-pretty">
                 {dominantFrame.caption}
               </span>

@@ -10,7 +10,7 @@ import { TeamCollaborationTopologySvg } from '@/components/visualizations/TeamCo
 import { TeamHeroTopologySvg } from '@/components/visualizations/TeamHeroTopologySvg';
 import {
   facultyCoordinators,
-  studentLeadership,
+  founders,
   teamFilterOptions,
   teamRoster,
 } from '@/data/team';
@@ -80,10 +80,10 @@ export function GuidanceLeadershipSection() {
         onFocusCapture={headerFocus}
       >
         <SectionHeader
-          eyebrow="01 // GUIDANCE & LEADERSHIP"
-          title="The minds guiding the mission."
+          eyebrow="01 // OUR FOUNDERS"
+          title="The people who started it."
           headingId="leadership-heading"
-          rightLabel="FACULTY & STUDENT LEADS"
+          rightLabel="FOUNDERS"
           choreographed
           signalTrace
           onHeadlineAnimationEnd={
@@ -92,46 +92,47 @@ export function GuidanceLeadershipSection() {
         />
       </div>
 
-      {/* Faculty Coordinators */}
-      <div className="flex flex-col gap-gutter-lg">
-        <div
-          ref={facultyLabelRef}
-          data-reveal={facultyLabelPhase}
-          data-reveal-group="team-page-faculty-label"
-          onFocusCapture={facultyLabelFocus}
-          className="flex items-center gap-gutter-sm"
-        >
-          <span
-            aria-hidden="true"
-            className="e3-tp-rule w-4 h-0.5 bg-cyan-rim origin-left"
-          />
-          <h3
-            onAnimationEnd={
-              facultyLabelPhase === 'revealing'
-                ? () => facultyLabelDone()
-                : undefined
-            }
-            className="e3-tp-label font-mono text-mono-sm text-cyan-rim uppercase"
+      {facultyCoordinators.some(member => !member.isPlaceholder) && (
+        <div className="flex flex-col gap-gutter-lg">
+          <div
+            ref={facultyLabelRef}
+            data-reveal={facultyLabelPhase}
+            data-reveal-group="team-page-faculty-label"
+            onFocusCapture={facultyLabelFocus}
+            className="flex items-center gap-gutter-sm"
           >
-            FACULTY COORDINATORS
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-gutter-xl items-stretch">
-          {facultyCoordinators.map((member, idx) => (
-            <MemberProfileCard
-              key={member.id}
-              member={member}
-              variant="faculty"
-              choreographed
-              revealId={`team-page-faculty-${member.id}`}
-              desktopDelayMs={(idx % 2) * TEAM_PAGE_TIMING.cardStaggerDesktopMs}
+            <span
+              aria-hidden="true"
+              className="e3-tp-rule w-4 h-0.5 bg-cyan-rim origin-left"
             />
-          ))}
-        </div>
-      </div>
+            <h3
+              onAnimationEnd={
+                facultyLabelPhase === 'revealing'
+                  ? () => facultyLabelDone()
+                  : undefined
+              }
+              className="e3-tp-label font-mono text-mono-sm text-cyan-rim uppercase"
+            >
+              FACULTY COORDINATORS
+            </h3>
+          </div>
 
-      {/* Student Leadership */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-gutter-xl items-stretch">
+            {facultyCoordinators.filter(member => !member.isPlaceholder).map((member, idx) => (
+              <MemberProfileCard
+                key={member.id}
+                member={member}
+                variant="faculty"
+                choreographed
+                revealId={`team-page-faculty-${member.id}`}
+                desktopDelayMs={(idx % 2) * TEAM_PAGE_TIMING.cardStaggerDesktopMs}
+              />
+            ))}
+          </div>
+        </div>
+
+      )}
+      {/* Founders */}
       <div className="pt-gutter-xl border-t border-outline flex flex-col gap-gutter-lg">
         <div
           ref={leadsLabelRef}
@@ -152,12 +153,12 @@ export function GuidanceLeadershipSection() {
             }
             className="e3-tp-label font-mono text-mono-sm text-primary uppercase"
           >
-            STUDENT LEADERSHIP
+            FOUNDING TEAM
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {studentLeadership.map((member, idx) => (
+          {founders.map((member, idx) => (
             <MemberProfileCard
               key={member.id}
               member={member}
@@ -247,7 +248,7 @@ export function TeamDirectoryAndTopology({
 
         <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
           {hasFiltered
-            ? `Showing ${filteredMembers.length} ${filteredMembers.length === 1 ? 'team member slot' : 'team member slots'}`
+            ? `Showing ${filteredMembers.length} ${filteredMembers.length === 1 ? 'team member' : 'team members'}`
             : ''}
         </div>
 
@@ -268,7 +269,7 @@ export function TeamDirectoryAndTopology({
         ) : (
           <EmptyStatePanel
             eyebrow="DIRECTORY FILTER // NO MATCHES"
-            message="No team member slots match the selected group yet."
+            message="No team members match the selected group yet."
             icon={<Users className="w-6 h-6" aria-hidden="true" />}
             onReset={() => handleTrackChange('all')}
           />

@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MediaFrame } from '@/components/ui/MediaFrame';
-import { galleryCategoryLabels } from '@/data/gallery';
+import { galleryCollections, galleryCategoryLabels } from '@/data/gallery';
 import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
 import type { GalleryItem } from '@/types/content';
 import { stepLightboxIndex } from '@/utils/filters';
@@ -54,7 +54,7 @@ export function GalleryLightbox({
 
   if (!activeItem || activeIndex === null) return null;
 
-  const categoryLabel = galleryCategoryLabels[activeItem.category];
+  const categoryLabel = galleryCollections.find(album => album.id === activeItem.collectionId)?.title ?? galleryCategoryLabels[activeItem.category];
   const counterLabel = `${activeIndex + 1} / ${items.length}`;
 
   return createPortal(
@@ -121,7 +121,7 @@ export function GalleryLightbox({
             <MediaFrame
               src={activeItem.imageSrc}
               alt={activeItem.caption}
-              aspect="16/10"
+              aspect="16/10" fit="contain"
               placeholderLabel="FULLSCREEN PHOTOGRAPH VIEWER"
               placeholderSublabel={
                 hasMultiple
@@ -181,7 +181,7 @@ export function GalleryLightbox({
               {activeItem.caption}
             </h3>
             <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-              {categoryLabel} · {activeItem.dateLabel ?? 'DATE PENDING'}
+              {categoryLabel}{activeItem.dateLabel && ' · ' + activeItem.dateLabel}
             </span>
           </div>
 

@@ -77,6 +77,9 @@ export interface ClubTrack {
 }
 
 export type EventCategory =
+  | 'community'
+  | 'gaming'
+  | 'tech'
   | 'hackathons'
   | 'codejam'
   | 'competitions'
@@ -129,6 +132,8 @@ export interface ProjectItem {
 }
 
 export interface TimelineMilestone {
+  portraits?: { src: string; name: string }[];
+  imageAlt?: string;
   id: string;
   yearLabel: string | null;
   phaseLabel: string;
@@ -146,9 +151,10 @@ export interface ClubValue {
   accent: 'primary' | 'cyan' | 'lime';
 }
 
-export type TeamTrack = 'core' | 'technical' | 'events' | 'other';
+export type TeamTrack = 'core' | 'technical' | 'events' | 'other' | 'media' | 'management';
 
 export interface TeamMember {
+  bio?: string | null;
   id: string;
   name: string;
   role: string;

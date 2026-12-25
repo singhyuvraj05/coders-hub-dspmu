@@ -52,7 +52,7 @@ export const terminalCommandRegistry: Record<
       'whoami       — display collective identity & campus coordinates',
       'about        — club mission, values & DSPMU context',
       'events       — hackathons, CodeJams & technical workshops',
-      'projects     — campus engineering repositories & builds',
+      'projects     — website case study & club GitHub',
       'team         — faculty mentors, leads & student builders',
       'achievements — recorded hackathon & contest milestones',
       'gallery      — campus moments & curated event archives',
@@ -93,10 +93,10 @@ export const terminalCommandRegistry: Record<
   },
   projects: {
     command: 'projects',
-    summary: 'campus engineering repositories',
+    summary: 'website case study',
     lines: [
-      '[Projects Lab] — Student-built web applications, developer tools, AI pipelines, and open-source builds.',
-      'Repository links and live demos appear as verified team builds are onboarded.',
+      '[Projects Lab] — Explore the Coder’s Hub DSPMU website.',
+      'See the stack, tour the features or visit the club on GitHub.',
     ],
     link: { label: 'Open /projects', to: '/projects' },
   },

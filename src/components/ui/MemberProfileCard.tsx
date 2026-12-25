@@ -23,7 +23,7 @@ const trackStyle: Record<
     corner: 'cyan',
   },
   leadership: {
-    label: 'LEADERSHIP ROLE PENDING',
+    label: 'FOUNDING TEAM',
     textClass: 'text-primary',
     hoverBorderClass: 'hover:border-primary',
     corner: 'primary',
@@ -46,8 +46,20 @@ const trackStyle: Record<
     hoverBorderClass: 'hover:border-lime-highlight',
     corner: 'lime',
   },
+  management: {
+    label: 'MANAGEMENT',
+    textClass: 'text-lime-highlight',
+    hoverBorderClass: 'hover:border-lime-highlight',
+    corner: 'lime',
+  },
   other: {
     label: 'OTHER TEAMS',
+    textClass: 'text-primary',
+    hoverBorderClass: 'hover:border-primary',
+    corner: 'primary',
+  },
+  media: {
+    label: 'MEDIA',
     textClass: 'text-primary',
     hoverBorderClass: 'hover:border-primary',
     corner: 'primary',
@@ -59,6 +71,7 @@ function ProfileLinksBar({ member }: { member: TeamMember }) {
     member.linkedinUrl || member.githubUrl || member.profileUrl
   );
 
+  if (!hasLinks && !member.isPlaceholder) return null;
   if (!hasLinks) {
     return (
       <div className="pt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
@@ -100,7 +113,7 @@ function ProfileLinksBar({ member }: { member: TeamMember }) {
           rel="noopener noreferrer"
           className="group/link inline-flex items-center gap-gutter-xs font-mono text-mono-xs text-on-surface-variant hover:text-cyan-rim uppercase transition-colors duration-[180ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
         >
-          <span>Faculty Profile</span>
+          <span>{member.track === 'faculty' ? 'Faculty Profile' : 'Profile'}</span>
           <ArrowUpRight className="e7-arrow-ur w-3.5 h-3.5" aria-hidden="true" />
         </a>
       ) : null}
@@ -192,6 +205,7 @@ function MemberCardView({
           aspect="4/5"
           placeholderLabel="PORTRAIT PENDING"
           placeholderKind="portrait"
+        initials={!member.portraitSrc && !member.isPlaceholder ? member.name.split(/\s+/).map(word => word[0]).join('').toUpperCase() : undefined}
           cornerAccent="cyan"
           choreographed={choreographed}
           overlaySlot={apertureSlot}
@@ -258,6 +272,7 @@ function MemberCardView({
         aspect="4/5"
         placeholderLabel="PORTRAIT PENDING"
         placeholderKind="portrait"
+        initials={!member.portraitSrc && !member.isPlaceholder ? member.name.split(/\s+/).map(word => word[0]).join('').toUpperCase() : undefined}
         cornerAccent={style.corner}
         allCorners={variant === 'leadership'}
         choreographed={choreographed}
@@ -296,6 +311,7 @@ function MemberCardView({
           >
             {member.role}
           </p>
+          {member.bio && <p className="font-body text-body-sm text-on-surface-variant text-pretty">{member.bio}</p>}
         </div>
         <div className={cn(choreographed && 'e3-tp-links')}>
           <ProfileLinksBar member={member} />

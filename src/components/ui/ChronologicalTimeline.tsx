@@ -117,16 +117,33 @@ function TimelineMilestoneItem({
       </div>
 
       <div className={cn('lg:col-span-5', choreographed && 'e3-tl-media')}>
-        <MediaFrame
-          src={item.imageSrc}
-          alt={item.title}
-          aspect="video"
-          placeholderLabel="MILESTONE PHOTOGRAPH SLOT"
-          placeholderKind="image"
-          cornerAccent={item.accent}
-          choreographed={choreographed}
-          className="border border-outline rounded-sm"
-        />
+        {item.portraits?.length ? (
+          <div className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-sm border border-outline bg-outline">
+            {item.portraits.map(({ src, name }) => (
+              <figure key={src} className="relative aspect-square bg-surface-container">
+                <img
+                  src={src}
+                  loading="lazy"
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
+                />
+                <figcaption className="sr-only">{name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <MediaFrame
+            src={item.imageSrc}
+            alt={item.imageAlt ?? item.title}
+            aspect="video"
+            objectPosition={item.imageAlt ? '50% 35%' : undefined}
+            placeholderLabel="MILESTONE PHOTOGRAPH SLOT"
+            placeholderKind="image"
+            cornerAccent={item.accent}
+            choreographed={choreographed}
+            className="border border-outline rounded-sm"
+          />
+        )}
       </div>
     </article>
   );

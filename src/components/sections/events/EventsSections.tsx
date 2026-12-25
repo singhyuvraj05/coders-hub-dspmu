@@ -24,6 +24,9 @@ import { cn } from '@/utils/cn';
 import { filterEvents } from '@/utils/filters';
 
 const categoryLabels: Record<EventCategory, string> = {
+  community: 'COMMUNITY',
+  tech: 'TECHNOLOGY',
+  gaming: 'GAMING',
   hackathons: 'HACKATHONS',
   codejam: 'CODEJAM',
   competitions: 'CODING COMPETITIONS',
@@ -93,7 +96,7 @@ export function FeaturedEventSpotlightSection() {
       >
         <SectionHeader
           eyebrow="01 // FEATURED EVENT"
-          title="The next challenge awaits."
+          title="Inside CodeJam."
           headingId="spotlight-heading"
           choreographed
           signalTrace={headerPhase === 'revealing'}
@@ -102,7 +105,7 @@ export function FeaturedEventSpotlightSection() {
           }
           rightSlot={
             <span className="font-mono text-mono-xs text-lime-highlight uppercase">
-              NEXT SCHEDULED RELEASE
+              EVENT RECAP
             </span>
           }
         />
@@ -158,31 +161,32 @@ export function FeaturedEventSpotlightSection() {
               {featuredEventSlot.title}
             </h3>
 
-            {/* Date, Time, Venue Metadata */}
-            <div className="e3-ev-summary grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm py-gutter-sm border-y border-outline">
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-                  DATE &amp; TIME
-                </span>
-                <span className="font-mono text-mono-sm text-on-surface tabular-nums">
-                  {featuredEventSlot.dateLabel ?? 'Pending announcement'}
-                </span>
+            {!featuredEventSlot.isArchive && (
+              <div className="e3-ev-summary grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm py-gutter-sm border-y border-outline">
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
+                    DATE &amp; TIME
+                  </span>
+                  <span className="font-mono text-mono-sm text-on-surface tabular-nums">
+                    {featuredEventSlot.dateLabel ?? 'Pending announcement'}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
+                    VENUE
+                  </span>
+                  <span className="font-mono text-mono-sm text-on-surface">
+                    {featuredEventSlot.venue ?? 'Campus venue pending'}
+                  </span>
+                </div>
               </div>
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-                  VENUE
-                </span>
-                <span className="font-mono text-mono-sm text-on-surface">
-                  {featuredEventSlot.venue ?? 'Campus venue pending'}
-                </span>
-              </div>
-            </div>
+            )}
 
             <p className="e3-ev-summary font-body text-body-md text-on-surface-variant text-pretty">
               {featuredEventSlot.summary}
             </p>
 
-            <EventCountdown dateISO={featuredEventSlot.dateISO} />
+            {!featuredEventSlot.isArchive && <EventCountdown dateISO={featuredEventSlot.dateISO} />}
           </div>
 
           <div
@@ -191,7 +195,11 @@ export function FeaturedEventSpotlightSection() {
             }
             className="e3-ev-cta flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"
           >
-            {featuredEventSlot.registrationUrl ? (
+            {featuredEventSlot.isArchive ? (
+                <Link to={`/gallery?album=${featuredEventSlot.id}`} className="inline-flex items-center gap-2 text-primary hover:text-lime-highlight min-h-[44px] font-label">
+                  View photos <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              ) : featuredEventSlot.registrationUrl ? (
               <a
                 href={featuredEventSlot.registrationUrl}
                 target="_blank"
@@ -217,7 +225,7 @@ export function FeaturedEventSpotlightSection() {
         </div>
       </article>
 
-      {featuredEventSlot.dateISO === null ? (
+      {!featuredEventSlot.isArchive && featuredEventSlot.dateISO === null ? (
         <EmptyStatePanel
           eyebrow="SCHEDULE STANDBY"
           message="No upcoming event date is currently published. Check the Join Us page for official announcement channels."
@@ -295,7 +303,7 @@ export function EventsExplorerSection() {
       >
         <SectionHeader
           eyebrow="02 // EXPLORE EVENTS"
-          title="Find your next challenge."
+          title="Explore past events."
           headingId="discovery-heading"
           choreographed
           onHeadlineAnimationEnd={
@@ -413,11 +421,15 @@ export function EventsExplorerSection() {
 
                   <div className="pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md">
                     <span className="font-mono text-mono-xs text-on-surface-variant tabular-nums">
-                      {eventItem.dateLabel ?? 'Date pending'}
+                      {eventItem.dateLabel ?? 'Club archive'}
                       {eventItem.venue ? ` · ${eventItem.venue}` : ''}
                     </span>
 
-                    {eventItem.registrationUrl ? (
+                    {eventItem.isArchive ? (
+                        <Link to={`/gallery?album=${eventItem.id}`} className="inline-flex items-center gap-2 text-primary hover:text-lime-highlight min-h-[44px] font-label">
+                          View photos <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      ) : eventItem.registrationUrl ? (
                       <a
                         href={eventItem.registrationUrl}
                         target="_blank"
@@ -498,7 +510,7 @@ function ArchiveEntryRow({ entry, idx }: ArchiveEntryRowProps) {
               isReversed ? 'text-cyan-rim' : 'text-primary'
             )}
           >
-            {entry.dateLabel ?? 'Archive pending'}
+            {entry.dateLabel ?? 'Club archive'}
           </span>
           <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
             {categoryLabels[entry.category]}
@@ -519,7 +531,7 @@ function ArchiveEntryRow({ entry, idx }: ArchiveEntryRowProps) {
 
         <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
           <Link
-            to="/gallery"
+            to={`/gallery?album=${entry.id}`}
             className="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-lime-highlight transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm min-h-[44px] sm:min-h-[36px] py-2 sm:py-1"
           >
             <span>View Gallery</span>

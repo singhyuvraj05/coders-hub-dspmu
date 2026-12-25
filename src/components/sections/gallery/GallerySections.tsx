@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ArrowDown, ArrowUpRight, Camera, Images } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Images } from 'lucide-react';
 import { EmptyStatePanel } from '@/components/ui/EmptyStatePanel';
 import { FilterBar } from '@/components/ui/FilterBar';
 import { GalleryLightbox } from '@/components/ui/GalleryLightbox';
@@ -23,7 +23,7 @@ import type {
   GalleryItem,
 } from '@/types/content';
 import { cn } from '@/utils/cn';
-import { filterGalleryItems } from '@/utils/filters';
+import { useSearchParams } from 'react-router-dom';
 
 export function GalleryHeroSection() {
   const { ref, phase, onFocusCapture, onRevealComplete } =
@@ -68,17 +68,14 @@ export function GalleryHeroSection() {
             } as CSSProperties
           }
           className={cn(
-            'e3-gp-hero-frame hidden lg:flex pointer-events-none absolute bg-surface-container-low border border-outline-strong rounded-sm flex-col items-center justify-center gap-gutter-xs p-gutter-md opacity-80',
+            'e3-gp-hero-frame hidden lg:flex pointer-events-none absolute overflow-hidden bg-surface-container-low border border-outline-strong rounded-sm flex-col items-center justify-center gap-gutter-xs p-gutter-md opacity-80',
             frame.positionClass
           )}
         >
+          <img className="absolute inset-0 w-full h-full object-cover opacity-75" alt="" src={galleryCollections[idx]?.coverSrc ?? undefined} />
           <span className={cn('absolute w-2 h-2', frame.cornerClass)} />
-          <Camera
-            className="w-5 h-5 text-on-surface-variant"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-            {frame.label}
+          <span className="absolute bottom-0 left-0 bg-surface/90 px-2 py-1 font-mono text-mono-xs text-on-surface uppercase">
+            {galleryCollections[idx]?.title}
           </span>
         </div>
       ))}
@@ -185,17 +182,15 @@ function getMasonrySpanClass(
   total: number,
   isAllView: boolean
 ): string {
-  if (!isAllView) {
-    if (total === 1) return 'md:col-span-12 max-w-3xl';
-    if (total === 2) return 'md:col-span-6';
-    return 'md:col-span-4';
+  if (total === 1) return 'md:col-span-12 max-w-3xl';
+  if (isAllView && total > 3 && index < 2) {
+    return index === 0 ? 'md:col-span-7' : 'md:col-span-5';
   }
-
-  if (index === 0) return 'md:col-span-7';
-  if (index === 1) return 'md:col-span-5';
   if (item.aspect === '21/9') return 'md:col-span-12';
-  if (item.aspect === '4/3') return 'md:col-span-4';
-  return 'md:col-span-6';
+  // Use pairs for the final two or four frames so no row ends with a lone card.
+  const remaining = isAllView && total > 3 ? total - 2 : total;
+  const paired = remaining % 3 === 1 ? 4 : remaining % 3;
+  return index >= total - paired ? 'md:col-span-6' : 'md:col-span-4';
 }
 
 const collectionAccentStyle: Record<
@@ -239,7 +234,9 @@ function GalleryGridFrame({
     : item.aspect === 'portrait'
       ? '4/5'
       : item.aspect;
-  const categoryText = galleryCategoryLabels[item.category];
+  const categoryText =
+    galleryCollections.find(album => album.id === item.collectionId)?.title ??
+    galleryCategoryLabels[item.category];
   const isFeatured = item.aspect === '21/9' || index === 0;
   const revealId = `gallery-page-item-${item.id}`;
 
@@ -291,13 +288,14 @@ function GalleryGridFrame({
         onClick={() => onOpenLightbox(index)}
         className={cn(
           'e7-gallery-trigger e7-press w-full flex flex-col text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-          isPortraitPair ? 'md:grow' : ''
+          'md:grow'
         )}
       >
         <MediaFrame
           src={item.imageSrc}
           alt={item.caption}
           aspect={frameAspect}
+          objectPosition={item.aspect === 'portrait' ? '50% 27%' : undefined}
           placeholderLabel={
             item.aspect === '21/9'
               ? 'WIDE CINEMATIC PHOTOGRAPH SLOT · 21:9'
@@ -313,12 +311,12 @@ function GalleryGridFrame({
           className={cn(
             'transition-colors duration-state-change',
             style.hoverBorder,
-            isPortraitPair ? 'md:aspect-auto md:grow md:min-h-72' : ''
+            'md:grow'
           )}
         />
       </button>
 
-      <figcaption className="shrink-0 px-gutter-md lg:px-gutter-lg py-gutter-sm border-t border-outline flex items-baseline justify-between gap-gutter-md">
+      <figcaption className="shrink-0 px-gutter-md lg:px-gutter-lg py-gutter-sm border-t border-outline flex flex-col gap-gutter-xs">
         <span className="e3-gp-caption min-w-0 flex-1 font-body text-body-md text-on-surface-variant text-pretty">
           {item.caption}
         </span>
@@ -327,7 +325,7 @@ function GalleryGridFrame({
             effectivePhase === 'revealing' ? () => onRevealComplete() : undefined
           }
           className={cn(
-            'e3-gp-index shrink-0 whitespace-nowrap font-mono text-mono-xs uppercase',
+            'e3-gp-index whitespace-normal font-mono text-mono-xs uppercase',
             style.textClass
           )}
         >
@@ -347,7 +345,7 @@ function GalleryCollectionCard({
 }: {
   collection: GalleryCollection;
   index: number;
-  onExplore: (category: GalleryCategory) => void;
+  onExplore: (category: string) => void;
 }) {
   const accent = collectionAccentStyle[collection.accent];
   const revealId = `gallery-page-col-${collection.id}`;
@@ -411,7 +409,7 @@ function GalleryCollectionCard({
               accent.textClass
             )}
           >
-            {collection.dateLabel ?? 'DATE PENDING'}
+            {collection.dateLabel ?? 'CLUB ARCHIVE'}
           </span>
           <span className="font-mono text-mono-xs text-on-surface-variant uppercase tabular-nums">
             {collection.photoCount !== null && !collection.isPlaceholder
@@ -435,7 +433,7 @@ function GalleryCollectionCard({
       >
         <button
           type="button"
-          onClick={() => onExplore(collection.category)}
+          onClick={() => onExplore(collection.id)}
           className={cn(
             'inline-flex items-center gap-gutter-xs font-label text-label-md transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm min-h-[44px] sm:min-h-[36px] py-2 sm:py-1',
             accent.linkClass
@@ -450,9 +448,9 @@ function GalleryCollectionCard({
 }
 
 export function GalleryExperience() {
-  const [activeCategory, setActiveCategory] = useState<'all' | GalleryCategory>(
-    'all'
-  );
+  const [params, setParams] = useSearchParams();
+  const activeCategory = galleryCollections.find(album => album.id === params.get('album'))?.id ?? 'all';
+  const setActiveCategory = (id: string) => setParams(id === 'all' ? {} : {album: id}, { preventScrollReset: true });
   const [hasFiltered, setHasFiltered] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -478,7 +476,7 @@ export function GalleryExperience() {
   });
 
   const filteredPhotos = useMemo(
-    () => filterGalleryItems(galleryExplorerItems, activeCategory),
+    () => activeCategory === 'all' ? galleryExplorerItems : galleryExplorerItems.filter(item => item.collectionId === activeCategory),
     [activeCategory]
   );
 
@@ -495,13 +493,13 @@ export function GalleryExperience() {
         : 'FRAMES';
   const frameCountLabel = `[${String(filteredPhotos.length).padStart(2, '0')} ${frameUnit}]`;
 
-  const handleCategoryChange = (nextCategory: 'all' | GalleryCategory) => {
+  const handleCategoryChange = (nextCategory: string) => {
     setHasFiltered(true);
     setActiveCategory(nextCategory);
     setLightboxIndex(null);
   };
 
-  const handleExploreCollection = (category: GalleryCategory) => {
+  const handleExploreCollection = (category: string) => {
     setHasFiltered(true);
     setActiveCategory(category);
     setLightboxIndex(null);
@@ -552,7 +550,7 @@ export function GalleryExperience() {
         </div>
 
         <FilterBar
-          label="Photo Categories"
+          label="Photo albums"
           options={galleryFilterOptions}
           activeId={activeCategory}
           onSelect={handleCategoryChange}

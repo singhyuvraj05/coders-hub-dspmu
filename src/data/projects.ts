@@ -1,100 +1,68 @@
-import type { ProjectCategory, ProjectItem } from '@/types/content';
+import type { ProjectItem } from '@/types/content';
+import { clubRepositoryUrl } from './siteConfig.ts';
 
-export const projectCategoryOptions: {
-  id: 'all' | ProjectCategory;
-  label: string;
-}[] = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'web', label: 'Web Development' },
-  { id: 'ai', label: 'AI & Machine Learning' },
-  { id: 'mobile', label: 'Mobile Applications' },
-  { id: 'devtools', label: 'Developer Tools' },
-  { id: 'opensource', label: 'Open Source' },
-  { id: 'other', label: 'Other' },
-];
-
-export const flagshipProjectSlot: ProjectItem = {
-  id: 'flagship-project-slot',
-  title: 'Flagship Project Case Study Slot',
+export const flagshipProject: ProjectItem = {
+  id: 'coders-hub-website',
+  title: 'Coder’s Hub DSPMU website',
   category: 'web',
-  cohort: 'Cohort pending',
+  cohort: '2026',
   summary:
-    'Reserved for a flagship student-engineered software build, detailing problem statement, system architecture, and campus impact once verified club repositories are linked.',
+    'Meet the team, find a campus event and open its photo album. Students can explore the club on a phone or laptop, all in one place.',
   problemStatement:
-    'Awaiting verified problem statement documenting the campus or engineering bottleneck addressed.',
+    'Where can a new student meet the club and see what happens at its events?',
   engineeringSolution:
-    'Awaiting verified architecture summary detailing runtime design and technical execution.',
-  architectureNote: '16:10 Interactive System Preview Frame',
+    'Each event links directly to its album. Students can also browse member profiles by team.',
   keyCapabilities: [
-    'Capability specification pending verification',
-    'System benchmark & deployment details pending',
+    'Share a link to a specific album.',
+    'Browse photos with the keyboard.',
   ],
-  techStack: ['Stack slot 01', 'Stack slot 02', 'Stack slot 03'],
-  contributors: ['Contributor records pending'],
-  githubUrl: null,
-  liveDemoUrl: null,
-  imageSrc: null,
+  techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js'],
+  contributors: ['Yuvraj Singh'],
+  githubUrl: clubRepositoryUrl,
+  liveDemoUrl: '/',
+  imageSrc: '/media/projects/website.webp',
   featured: true,
-  isPlaceholder: true,
+  isPlaceholder: false,
 };
 
-export const supportingProjectSlots: ProjectItem[] = [
+export interface WebsiteView {
+  id: 'team' | 'gallery' | 'events';
+  title: string;
+  summary: string;
+  imageSrc: string;
+  alt: string;
+  action: string;
+}
+
+export const websiteViews: WebsiteView[] = [
   {
-    id: 'project-slot-alpha',
-    title: 'Campus Systems Utility Slot',
-    category: 'devtools',
-    cohort: null,
-    summary:
-      'Student-built developer tool, CLI utility, or campus workflow automation build.',
-    problemStatement: null,
-    engineeringSolution: null,
-    techStack: ['Systems', 'CLI Tooling'],
-    contributors: ['Contributors pending'],
-    githubUrl: null,
-    liveDemoUrl: null,
-    imageSrc: null,
-    featured: false,
-    isPlaceholder: true,
+    id: 'team',
+    title: 'Team directory',
+    summary: 'Meet the founders and browse the Tech, Media and Management teams.',
+    imageSrc: '/media/projects/team.webp',
+    alt: 'Member portraits and team filters on the club website.',
+    action: 'Meet the team',
   },
   {
-    id: 'project-slot-beta',
-    title: 'Open-Source Sprint Build Slot',
-    category: 'opensource',
-    cohort: null,
-    summary:
-      'Collaborative library, web application, or applied AI experiment built during club sprints.',
-    problemStatement: null,
-    engineeringSolution: null,
-    techStack: ['Web & AI', 'Open Source'],
-    contributors: ['Contributors pending'],
-    githubUrl: null,
-    liveDemoUrl: null,
-    imageSrc: null,
-    featured: false,
-    isPlaceholder: true,
+    id: 'gallery',
+    title: 'Photo albums',
+    summary: 'Choose an event, then open a photo to browse the rest of its album.',
+    imageSrc: '/media/projects/gallery.webp',
+    alt: 'The club gallery filtered to Eklavya Techfest.',
+    action: 'Browse the gallery',
+  },
+  {
+    id: 'events',
+    title: 'Event recaps',
+    summary: 'Read about CodeJam and jump straight to photos from the event.',
+    imageSrc: '/media/projects/events.webp',
+    alt: 'The CodeJam recap and a photograph of the certificate presentation.',
+    action: 'Explore events',
   },
 ];
 
-export const aiProjectSlot: ProjectItem = {
-  id: 'project-slot-gamma',
-  title: 'Applied AI & Research Slot',
-  category: 'ai',
-  cohort: null,
-  summary:
-    'Reserved for student-built machine learning pipelines, evaluation tools, or campus research prototypes.',
-  problemStatement: null,
-  engineeringSolution: null,
-  techStack: ['ML Pipelines', 'Research'],
-  contributors: ['Contributors pending'],
-  githubUrl: null,
-  liveDemoUrl: null,
-  imageSrc: null,
-  featured: false,
-  isPlaceholder: true,
-};
-
-export const explorerProjectSlots: ProjectItem[] = [
-  flagshipProjectSlot,
-  aiProjectSlot,
-  ...supportingProjectSlots,
+export type ViewFilter = 'all' | WebsiteView['id'];
+export const viewOptions: { id: ViewFilter; label: string }[] = [
+  { id: 'all', label: 'All views' },
+  ...websiteViews.map(({ id, title }) => ({ id, label: title })),
 ];

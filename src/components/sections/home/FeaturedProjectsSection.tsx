@@ -1,16 +1,16 @@
 import type { CSSProperties } from 'react';
-import { ArrowUpRight, Code2, Cpu } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight, Code2 } from 'lucide-react';
+import { WebsiteViewCard } from '@/components/ui/WebsiteViewCard';
 import { LinkButton } from '@/components/ui/Button';
 import { InterruptedRule } from '@/components/ui/InterruptedRule';
 import { MediaFrame } from '@/components/ui/MediaFrame';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { flagshipProjectSlot, supportingProjectSlots } from '@/data/projects';
+import { flagshipProject, websiteViews } from '@/data/projects';
 import { PROJECTS_SECTION_TIMING } from '@/motion/scrollReveal';
 import { useScrollReveal } from '@/motion/useScrollReveal';
 
 export function FeaturedProjectsSection() {
-  const [alphaProject, betaProject] = supportingProjectSlots;
+  const [directory, gallery] = websiteViews;
 
   const {
     ref: headerRef,
@@ -57,11 +57,6 @@ export function FeaturedProjectsSection() {
     '--proj-sweep-duration': `${PROJECTS_SECTION_TIMING.flagshipSweepDurationMs}ms`,
   } as CSSProperties;
 
-  const alphaStyle = {
-    '--proj-sweep-delay': `${PROJECTS_SECTION_TIMING.supportingAlphaSweepDelayMs}ms`,
-    '--proj-sweep-duration': `${PROJECTS_SECTION_TIMING.supportingAlphaSweepDurationMs}ms`,
-  } as CSSProperties;
-
   const betaStyle = {
     '--proj-delay-desktop': `${PROJECTS_SECTION_TIMING.supportingBetaDesktopDelayMs}ms`,
     '--proj-delay-mobile': '0ms',
@@ -99,7 +94,7 @@ export function FeaturedProjectsSection() {
           }
           rightSlot={
             <LinkButton to="/projects" variant="secondary" size="md" className="px-5 py-2.5">
-              <span>Explore All Projects</span>
+              <span>Explore Projects</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </LinkButton>
           }
@@ -117,11 +112,11 @@ export function FeaturedProjectsSection() {
       >
         <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-outline">
           <MediaFrame
-            src={flagshipProjectSlot.imageSrc}
-            alt={flagshipProjectSlot.title}
-            aspect="video"
-            placeholderLabel="FLAGSHIP APPLICATION PREVIEW SLOT"
-            placeholderSublabel="16:9 Interface / System Preview"
+            src={flagshipProject.imageSrc}
+            alt={flagshipProject.title}
+            aspect="16/10"
+            fit="contain"
+            placeholderLabel="Website preview"
             placeholderKind="screen"
             cornerAccent="primary"
             allCorners
@@ -134,7 +129,7 @@ export function FeaturedProjectsSection() {
                 />
               ) : null
             }
-            className="h-full"
+            className="h-full !bg-surface"
           />
         </div>
 
@@ -142,26 +137,26 @@ export function FeaturedProjectsSection() {
           <div className="flex flex-col gap-gutter-md">
             <div className="e3-proj-meta flex items-center justify-between gap-gutter-sm">
               <span className="font-mono text-mono-xs text-primary uppercase">
-                FLAGSHIP CASE STUDY
+                FEATURED BUILD
               </span>
               <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-                {flagshipProjectSlot.cohort ?? 'Cohort pending'}
+                {flagshipProject.cohort ?? 'Cohort pending'}
               </span>
             </div>
 
             <h3 className="type-headline-fluid text-on-surface overflow-hidden pb-1 -mb-1">
               <span className="e3-proj-title block">
-                {flagshipProjectSlot.title}
+                {flagshipProject.title}
               </span>
             </h3>
 
             <p className="e3-proj-summary font-body text-body-md text-on-surface-variant text-pretty">
-              {flagshipProjectSlot.summary}
+              {flagshipProject.summary}
             </p>
 
             {/* Tech Stack Tags (short precise stagger) */}
             <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
-              {flagshipProjectSlot.techStack.map((tag, idx) => (
+              {flagshipProject.techStack.map((tag, idx) => (
                 <span
                   key={tag}
                   style={
@@ -188,23 +183,23 @@ export function FeaturedProjectsSection() {
 
             <div className="e3-proj-contrib flex items-center justify-between gap-gutter-sm">
               <span className="font-mono text-mono-xs text-on-surface-variant uppercase">
-                CONTRIBUTORS
+                DEVELOPER
               </span>
               <span className="font-body text-body-md text-on-surface text-right">
-                {flagshipProjectSlot.contributors.join(', ')}
+                {flagshipProject.contributors.join(', ')}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              {flagshipProjectSlot.githubUrl ? (
+              {flagshipProject.githubUrl ? (
                 <a
-                  href={flagshipProjectSlot.githubUrl}
+                  href={flagshipProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="e3-proj-action e3-proj-action-1 inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-surface-container border border-outline-strong text-on-surface font-label text-label-md rounded-sm transition-colors duration-state-change hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <Code2 className="w-4 h-4" aria-hidden="true" />
-                  <span>GitHub Repository</span>
+                  <span>Club GitHub</span>
                 </a>
               ) : (
                 <span className="e3-proj-action e3-proj-action-1 inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-surface-container border border-outline text-on-surface-variant font-mono text-mono-xs uppercase rounded-sm">
@@ -227,7 +222,7 @@ export function FeaturedProjectsSection() {
                   size="sm"
                   className="px-4 py-2.5 text-label-md"
                 >
-                  <span>View Projects Lab</span>
+                  <span>View case study</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </LinkButton>
               </div>
@@ -236,167 +231,32 @@ export function FeaturedProjectsSection() {
         </div>
       </article>
 
-      {/* Supporting Project Previews (Asymmetric 7 / 5 Split, individually triggered) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-        {alphaProject ? (
+      <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
+        {directory && (
           <article
             ref={alphaRef}
             data-reveal={alphaPhase}
             data-reveal-group="projects-alpha"
-            style={alphaStyle}
             onFocusCapture={onAlphaFocusCapture}
-            className="e3-proj-card e3-proj-alpha lg:col-span-7 bg-surface-container-low border border-outline rounded-sm overflow-hidden grid grid-cols-1 sm:grid-cols-12"
+            className="e3-proj-card e3-proj-alpha"
+            onAnimationEnd={alphaPhase === 'revealing' ? () => onAlphaRevealComplete() : undefined}
           >
-            <div className="sm:col-span-5 border-b sm:border-b-0 sm:border-r border-outline">
-              <MediaFrame
-                src={alphaProject.imageSrc}
-                alt={alphaProject.title}
-                aspect="auto"
-                placeholderLabel="SCREENSHOT SLOT"
-                placeholderKind="screen"
-                cornerAccent="cyan"
-                choreographed
-                overlaySlot={
-                  alphaPhase === 'revealing' ? (
-                    <div
-                      aria-hidden="true"
-                      className="e3-proj-sweep e3-proj-sweep-cyan pointer-events-none absolute inset-0"
-                    />
-                  ) : null
-                }
-                className="min-h-48 sm:h-full"
-              />
-            </div>
-            <div className="sm:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
-              <div className="flex flex-col gap-gutter-sm">
-                <span className="e3-proj-sub-meta font-mono text-mono-xs text-cyan-rim uppercase">
-                  TRACK // SYSTEMS
-                </span>
-                <h3 className="font-display text-title-md text-on-surface overflow-hidden pb-0.5 -mb-0.5">
-                  <span className="e3-proj-sub-title block">
-                    {alphaProject.title}
-                  </span>
-                </h3>
-                <p className="e3-proj-sub-summary font-body text-body-md text-on-surface-variant text-pretty">
-                  {alphaProject.summary}
-                </p>
-                <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
-                  {alphaProject.techStack.map((tag, idx) => (
-                    <span
-                      key={tag}
-                      style={
-                        {
-                          '--tag-delay': `${
-                            350 +
-                            idx * PROJECTS_SECTION_TIMING.supportingTechStaggerMs
-                          }ms`,
-                        } as CSSProperties
-                      }
-                      className="e3-proj-tag px-2 py-0.5 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface-variant rounded-sm"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className="relative pt-gutter-sm flex items-center justify-between gap-gutter-sm"
-              >
-                <div
-                  aria-hidden="true"
-                  className="e3-proj-sub-divider absolute top-0 inset-x-0 h-px bg-outline origin-left"
-                />
-                <span className="e3-proj-sub-foot font-mono text-mono-xs text-on-surface-variant">
-                  {alphaProject.contributors[0] ?? 'Contributors pending'}
-                </span>
-                <Link
-                  to="/projects"
-                  onAnimationEnd={
-                    alphaPhase === 'revealing'
-                      ? () => onAlphaRevealComplete()
-                      : undefined
-                  }
-                  className="e3-proj-sub-foot inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-lime-highlight transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1"
-                >
-                  <span>Project Details</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+            <WebsiteViewCard view={directory} />
           </article>
-        ) : null}
-
-        {betaProject ? (
+        )}
+        {gallery && (
           <article
             ref={betaRef}
             data-reveal={betaPhase}
             data-reveal-group="projects-beta"
             style={betaStyle}
             onFocusCapture={onBetaFocusCapture}
-            className="e3-proj-card e3-proj-beta lg:col-span-5 bg-surface-container-low border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md"
+            className="e3-proj-card e3-proj-beta"
+            onAnimationEnd={betaPhase === 'revealing' ? () => onBetaRevealComplete() : undefined}
           >
-            <div className="flex flex-col gap-gutter-sm">
-              <div className="e3-proj-beta-meta flex items-center justify-between gap-gutter-sm">
-                <span className="font-mono text-mono-xs text-lime-highlight uppercase">
-                  TRACK // WEB &amp; AI
-                </span>
-                <Cpu
-                  className="e3-proj-cpu w-5 h-5 text-on-surface-variant"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 className="font-display text-title-md text-on-surface overflow-hidden pb-0.5 -mb-0.5">
-                <span className="e3-proj-beta-title block">
-                  {betaProject.title}
-                </span>
-              </h3>
-              <p className="e3-proj-beta-summary font-body text-body-md text-on-surface-variant text-pretty">
-                {betaProject.summary}
-              </p>
-              <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
-                {betaProject.techStack.map((tag, idx) => (
-                  <span
-                    key={tag}
-                    style={
-                      {
-                        '--tag-delay': `${
-                          250 +
-                          idx * PROJECTS_SECTION_TIMING.supportingTechStaggerMs
-                        }ms`,
-                      } as CSSProperties
-                    }
-                    className="e3-proj-beta-tag px-2 py-0.5 bg-surface-container border border-outline font-mono text-mono-xs text-on-surface-variant rounded-sm"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative pt-gutter-sm flex items-center justify-between gap-gutter-sm">
-              <div
-                aria-hidden="true"
-                className="e3-proj-beta-divider absolute top-0 inset-x-0 h-px bg-outline origin-left"
-              />
-              <span className="e3-proj-beta-foot font-mono text-mono-xs text-on-surface-variant">
-                {betaProject.contributors[0] ?? 'Contributors pending'}
-              </span>
-              <Link
-                to="/projects"
-                onAnimationEnd={
-                  betaPhase === 'revealing'
-                    ? () => onBetaRevealComplete()
-                    : undefined
-                }
-                className="e3-proj-beta-foot inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-lime-highlight transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1"
-              >
-                <span>Project Details</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
+            <WebsiteViewCard view={gallery} />
           </article>
-        ) : null}
+        )}
       </div>
     </section>
   );

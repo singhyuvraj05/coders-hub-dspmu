@@ -12,6 +12,9 @@ import type { EventCategory, EventItem, EventStatus } from '@/types/content';
 import { cn } from '@/utils/cn';
 
 const categoryLabels: Record<EventCategory, string> = {
+  community: 'COMMUNITY',
+  tech: 'TECHNOLOGY',
+  gaming: 'GAMING',
   hackathons: 'HACKATHON',
   codejam: 'CODEJAM',
   competitions: 'COMPETITION',
@@ -88,7 +91,7 @@ function SupportingEventRow({ eventItem, idx }: SupportingEventRowProps) {
 
       <div className="e3-ev-row-foot flex items-center justify-between pt-gutter-xs">
         <span className="font-mono text-mono-xs text-on-surface-variant tabular-nums">
-          {eventItem.dateLabel ?? 'Schedule pending'}
+          {eventItem.dateLabel ?? 'Club archive'}
         </span>
         <Link
           to="/events"
@@ -202,7 +205,7 @@ export function FeaturedEventsSection() {
                   className="e3-ev-dot w-1 h-1 bg-outline-strong rounded-full"
                 />
                 <span className="font-mono text-mono-xs text-on-surface-variant uppercase tabular-nums">
-                  {featuredEventSlot.dateLabel ?? 'Date pending'}
+                  {featuredEventSlot.dateLabel ?? 'Club archive'}
                 </span>
               </div>
 

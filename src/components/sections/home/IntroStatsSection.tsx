@@ -1,9 +1,11 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight, Calendar, Code2, History, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { LinkButton } from '@/components/ui/Button';
 import { InterruptedRule } from '@/components/ui/InterruptedRule';
+import { StatCounter } from '@/components/ui/StatCounter';
 import { homeIntroContent } from '@/data/home';
-import { siteConfig } from '@/data/siteConfig';
+import { clubRepositoryUrl, siteConfig } from '@/data/siteConfig';
 import {
   formatVerifiedStatValue,
   INTRO_LEDGER_TIMING,
@@ -16,7 +18,7 @@ interface StatCellConfig {
   id: string;
   label: string;
   value: string;
-  sublabel: string;
+  sublabel: ReactNode;
   accentClass: string;
   sparkHex: string;
   icon: typeof Users;
@@ -67,7 +69,11 @@ export function IntroStatsSection() {
       id: 'members',
       label: 'ACTIVE MEMBERS',
       value: formatVerifiedStatValue(stats.activeMembers),
-      sublabel: stats.activeMembers !== null ? 'Verified roster' : 'Roster pending',
+      sublabel: (
+        <Link to="/team" className="text-primary hover:underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-primary">
+          Meet the team <span aria-hidden="true">→</span>
+        </Link>
+      ),
       accentClass: 'bg-primary',
       sparkHex: '#00E599',
       icon: Users,
@@ -76,7 +82,11 @@ export function IntroStatsSection() {
       id: 'events',
       label: 'EVENTS HOSTED',
       value: formatVerifiedStatValue(stats.eventsHosted),
-      sublabel: stats.eventsHosted !== null ? 'Recorded events' : 'Archive pending',
+      sublabel: (
+        <Link to="/events" className="text-cyan-rim hover:underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-primary">
+          View events <span aria-hidden="true">→</span>
+        </Link>
+      ),
       accentClass: 'bg-cyan-rim',
       sparkHex: '#22D3EE',
       icon: Calendar,
@@ -85,7 +95,16 @@ export function IntroStatsSection() {
       id: 'projects',
       label: 'SHIPPED PROJECTS',
       value: formatVerifiedStatValue(stats.shippedProjects),
-      sublabel: stats.shippedProjects !== null ? 'Active repositories' : 'Repository slot',
+      sublabel: (
+        <a
+          href={clubRepositoryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center text-lime-highlight hover:underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Club GitHub<span aria-hidden="true">&nbsp;↗</span>
+        </a>
+      ),
       accentClass: 'bg-lime-highlight',
       sparkHex: '#B5FF4D',
       icon: Code2,
@@ -272,7 +291,11 @@ export function IntroStatsSection() {
                 </div>
                 <div className="e3-stat-value flex flex-col gap-gutter-md">
                   <p className="type-headline-fluid text-on-surface tabular-nums">
-                    {cell.value}
+                    <StatCounter
+                      id={cell.id}
+                      value={cell.value}
+                      ready={ledgerPhase !== 'pending'}
+                    />
                   </p>
                   <span className="font-mono text-mono-xs text-on-surface-variant">
                     {cell.sublabel}

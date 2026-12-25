@@ -1,3 +1,4 @@
+import { founders } from './team.ts';
 import type { ClubValue, TimelineMilestone } from '@/types/content';
 
 export const aboutHeroContent = {
@@ -8,7 +9,18 @@ export const aboutHeroContent = {
     "Coder's Hub DSPMU unites curious students, engineers, and designers to learn in public, ship real software, and elevate technical culture across campus.",
   mediaCaptionLeft: 'DSPMU // STUDENT DEVELOPERS',
   mediaCaptionRight: 'COLLECTIVE ARCHIVE',
-  communityImageSrc: null as string | null,
+  communityImageSrc: '/media/gallery/activity-42.webp',
+  communityImageAlt: 'Students assemble a newspaper structure beside the Coder’s Hub DSPMU banner.',
+  activityPhotos: [
+    {
+      "src": "/media/gallery/activity-43.webp",
+      "alt": "Students roll newspaper sheets at two classroom tables."
+    },
+    {
+      "src": "/media/gallery/activity-44.webp",
+      "alt": "Students discuss a stack of books on a paper structure."
+    }
+  ] as const,
 };
 
 export const aboutPurposeContent = {
@@ -71,35 +83,40 @@ export const aboutValuesContent = {
 export const clubJourneyMilestones: TimelineMilestone[] = [
   {
     id: 'foundation',
-    yearLabel: null,
-    phaseLabel: 'PHASE // FOUNDATION',
-    title: 'Founding Chapter Slot',
+    yearLabel: '2025',
+    phaseLabel: 'FOUNDATION',
+    title: 'Six students start Coder’s Hub',
     description:
-      'Reserved for the verified founding story and initial student gatherings at Dr. Shyama Prasad Mukherjee University, Ranchi.',
+      'At Dr. Shyama Prasad Mukherjee University in Ranchi, six founders brought students together to write code and learn from one another.',
     accent: 'primary',
+    portraits: founders.flatMap(({ portraitSrc, name }) =>
+      portraitSrc ? [{ src: portraitSrc, name }] : []
+    ),
     imageSrc: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'expansion',
-    yearLabel: null,
-    phaseLabel: 'PHASE // EXPANSION',
-    title: 'First Campus Initiatives Slot',
+    yearLabel: '2025',
+    phaseLabel: 'CAMPUS EVENTS',
+    title: 'DevSpark 2025',
     description:
-      'Reserved for verified records of early coding contests, technical workshops, and collaborative build sprints.',
+      'A speaker took the floor in a packed lecture hall at DSPMU. The event album includes a group portrait from the front of the room.',
     accent: 'cyan',
-    imageSrc: null,
-    isPlaceholder: true,
+    imageSrc: '/media/gallery/devspark-group.webp',
+    imageAlt: 'Six people pose together at DevSpark 2025.',
+    isPlaceholder: false,
   },
   {
     id: 'collective',
-    yearLabel: null,
-    phaseLabel: 'PHASE // COLLECTIVE',
-    title: 'Present Collective Chapter',
+    yearLabel: '24 OCT 2026',
+    phaseLabel: 'OPEN SOURCE',
+    title: 'Hacktoberfest 2026',
     description:
-      'Ongoing engineering initiatives, peer study tracks, and the next wave of student builders across campus.',
+      'Coder’s Hub brought Hacktoberfest to campus. Students shared the microphone, gathered around a laptop and laid out stickers for the event.',
     accent: 'lime',
-    imageSrc: null,
-    isPlaceholder: true,
+    imageSrc: '/media/gallery/hacktoberfest-team.webp',
+    imageAlt: 'Five Hacktoberfest participants gathered behind a laptop in a lecture hall.',
+    isPlaceholder: false,
   },
 ];

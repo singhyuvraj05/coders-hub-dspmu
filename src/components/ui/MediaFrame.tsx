@@ -24,6 +24,9 @@ const cornerBorderClasses: Record<CornerAccent, string> = {
 
 interface MediaFrameProps {
   src: string | null;
+  objectPosition?: string;
+  fit?: 'cover' | 'contain';
+  initials?: string;
   alt: string;
   aspect?: MediaAspect;
   placeholderLabel: string;
@@ -41,6 +44,9 @@ interface MediaFrameProps {
 export function MediaFrame({
   src,
   alt,
+  objectPosition,
+  fit = 'cover',
+  initials,
   aspect = 'video',
   placeholderLabel,
   placeholderSublabel,
@@ -74,7 +80,7 @@ export function MediaFrame({
         aria-hidden="true"
         data-corner={choreographed ? 'tl' : undefined}
         className={cn(
-          'absolute top-3 left-3 w-3 h-3 border-t border-l origin-top-left',
+          'absolute z-10 top-3 left-3 w-3 h-3 border-t border-l origin-top-left',
           cornerBorder,
           choreographed && 'e3-media-corner'
         )}
@@ -83,7 +89,7 @@ export function MediaFrame({
         aria-hidden="true"
         data-corner={choreographed ? 'br' : undefined}
         className={cn(
-          'absolute bottom-3 right-3 w-3 h-3 border-b border-r origin-bottom-right',
+          'absolute z-10 bottom-3 right-3 w-3 h-3 border-b border-r origin-bottom-right',
           cornerBorder,
           choreographed && 'e3-media-corner'
         )}
@@ -94,7 +100,7 @@ export function MediaFrame({
             aria-hidden="true"
             data-corner={choreographed ? 'tr' : undefined}
             className={cn(
-              'absolute top-3 right-3 w-3 h-3 border-t border-r origin-top-right',
+              'absolute z-10 top-3 right-3 w-3 h-3 border-t border-r origin-top-right',
               cornerBorder,
               choreographed && 'e3-media-corner'
             )}
@@ -103,7 +109,7 @@ export function MediaFrame({
             aria-hidden="true"
             data-corner={choreographed ? 'bl' : undefined}
             className={cn(
-              'absolute bottom-3 left-3 w-3 h-3 border-b border-l origin-bottom-left',
+              'absolute z-10 bottom-3 left-3 w-3 h-3 border-b border-l origin-bottom-left',
               cornerBorder,
               choreographed && 'e3-media-corner'
             )}
@@ -118,11 +124,15 @@ export function MediaFrame({
           src={src}
           alt={alt}
           loading="lazy"
+          style={{ objectPosition: objectPosition ?? (placeholderKind === 'portrait' ? '50% 12%' : undefined) }}
           className={cn(
-            'absolute inset-0 w-full h-full object-cover',
+            'absolute inset-0 w-full h-full',
+            fit === 'contain' ? 'object-contain' : 'object-cover',
             choreographed && 'e3-media-img'
           )}
         />
+      ) : initials ? (
+        <span aria-hidden="true" className="font-display text-6xl text-primary tracking-tight">{initials}</span>
       ) : (
         <div
           className={cn(

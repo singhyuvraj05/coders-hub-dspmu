@@ -119,7 +119,8 @@ export function AboutHeroSection() {
         >
           <MediaFrame
             src={aboutHeroContent.communityImageSrc}
-            alt="Coder's Hub DSPMU student developers collective photograph"
+            alt={aboutHeroContent.communityImageAlt}
+            objectPosition="80% center"
             aspect="4/3"
             placeholderLabel="CLUB COMMUNITY PHOTOGRAPH SLOT"
             placeholderSublabel="4:3 Editorial Group Frame · Campus Builders"
@@ -418,8 +419,8 @@ export function ValuesNetworkSection() {
             className="e3-about-photos grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
           >
             <MediaFrame
-              src={null}
-              alt="Campus developer session photograph slot 01"
+              src={aboutHeroContent.activityPhotos[0].src}
+              alt={aboutHeroContent.activityPhotos[0].alt}
               aspect="16/10"
               placeholderLabel="COMMUNITY PHOTO 01"
               placeholderKind="camera"
@@ -428,8 +429,8 @@ export function ValuesNetworkSection() {
               className="border border-outline rounded-sm"
             />
             <MediaFrame
-              src={null}
-              alt="Campus developer session photograph slot 02"
+              src={aboutHeroContent.activityPhotos[1].src}
+              alt={aboutHeroContent.activityPhotos[1].alt}
               aspect="16/10"
               placeholderLabel="COMMUNITY PHOTO 02"
               placeholderKind="camera"
